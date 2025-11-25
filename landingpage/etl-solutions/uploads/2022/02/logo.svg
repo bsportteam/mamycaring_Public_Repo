@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="60" viewBox="0 0 238 60" fill="none">
+  <g fill="white">
+    <!-- Biểu tượng hình vuông chéo giống logo mẫu -->
+    <path d="M22 10L34 22L22 34L10 22L22 10Z"></path>
+    <path d="M34 22L46 34L34 46L22 34L34 22Z"></path>
+    <!-- Text Bsteam (font Wavehaus) -->
+    <text x="70" y="40" font-family="Wavehaus, sans-serif" font-size="28" fill="white">Bsteam</text>
+  </g>
+</svg>
