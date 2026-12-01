@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+import { dict, getLangFromUrl, localePath, CONTACT_EMAIL } from '../i18n/content';
+const lang = getLangFromUrl(Astro.url);
+const t = dict[lang];
+const year = new Date().getFullYear();
+---
+<footer class="mt-24 bg-ink text-paper">
+  <div class="container-x grid gap-10 py-14 md:grid-cols-[2fr_1fr_1fr]">
+    <div>
+      <Logo class="text-paper [&_svg_rect:first-child]:fill-[#1b2840]" />
+      <p class="mt-4 max-w-sm text-sm text-paper/70">{t.footer.tagline}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="space-y-2 text-sm text-paper/80">
+        <li><a class="hover:text-signal" href={localePath(lang, 'services')}>{t.nav.services}</a></li>
+        <li><a class="hover:text-signal" href={localePath(lang, 'cases')}>{t.nav.cases}</a></li>
+        <li><a class="hover:text-signal" href={localePath(lang, 'about')}>{t.nav.about}</a></li>
+        <li><a class="hover:text-signal" href={localePath(lang, 'contact')}>{t.nav.contact}</a></li>
+      </ul>
+    </nav>
+    <div class="text-sm text-paper/80">
+      <a class="hover:text-signal" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </div>
+  </div>
+  <div class="border-t border-paper/10">
+    <p class="container-x py-5 font-mono text-xs text-paper/50">© {year} Bsportteam. {t.footer.rights}</p>
+  </div>
+</footer>

@@ -1,0 +1,43 @@
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/500.css';
+@import '@fontsource/be-vietnam-pro/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-ink: #0e1726;
+  --color-ink-soft: #3a4558;
+  --color-paper: #f6f4ee;
+  --color-card: #ffffff;
+  --color-line: #e3dfd3;
+  --color-signal: #f2b33d;
+  --color-signal-deep: #8a5a00;
+  --color-flow: #1f7a6d;
+  --color-flow-soft: #dcefeb;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { @apply font-bold tracking-tight text-balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-signal); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility eyebrow { @apply font-mono text-xs uppercase tracking-[0.18em] text-flow; }
+@utility btn { @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors; }
+@utility btn-primary { @apply btn bg-ink text-paper hover:bg-flow; }
+@utility btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-card; }
+@utility card { @apply rounded-2xl border border-line bg-card p-6 sm:p-8; }
+@utility field { @apply w-full rounded-xl border border-line bg-card px-4 py-3 text-ink placeholder:text-ink-soft/60 focus:border-flow focus:outline-none; }

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { dict, getLangFromUrl, serviceKeys } from '../i18n/content';
+const t = dict[getLangFromUrl(Astro.url)];
+---
+<Base title={t.nav.services} description={t.services.lead}>
+  <section class="container-x pt-16 lg:pt-24">
+    <SectionHead as="h1" eyebrow={t.services.eyebrow} title={t.services.title} lead={t.services.lead} />
+    <div class="mt-14 grid gap-5 md:grid-cols-2">
+      {serviceKeys.map((k, i) => <ServiceCard id={k} index={i} {...t.services.items[k]} />)}
+    </div>
+  </section>
+  <section class="container-x mt-24">
+    <SectionHead eyebrow={t.process.eyebrow} title={t.process.title} />
+    <ol class="mt-12 grid gap-8 md:grid-cols-4">
+      {t.process.steps.map((s, i) => (
+        <li class="border-t-2 border-ink pt-5">
+          <span class="font-mono text-xs text-flow">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-2 text-lg">{s.title}</h3>
+          <p class="mt-2 text-sm text-ink-soft">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <CtaBand />
+</Base>

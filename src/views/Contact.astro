@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { dict, getLangFromUrl, CONTACT_EMAIL } from '../i18n/content';
+const t = dict[getLangFromUrl(Astro.url)];
+---
+<Base title={t.nav.contact} description={t.contact.lead}>
+  <section class="container-x grid gap-12 pt-16 lg:grid-cols-[1fr_1.1fr] lg:pt-24">
+    <div>
+      <SectionHead as="h1" eyebrow={t.contact.eyebrow} title={t.contact.title} lead={t.contact.lead} />
+      <p class="mt-10 text-sm text-ink-soft">{t.contact.alt}</p>
+      <a href={`mailto:${CONTACT_EMAIL}`} class="mt-1 inline-block text-lg font-medium text-flow hover:underline">{CONTACT_EMAIL}</a>
+    </div>
+    <!-- Phase 3: replace mailto with a server endpoint that stores leads (e.g. Supabase) -->
+    <form id="contact-form" class="card space-y-5" data-email={CONTACT_EMAIL}>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block text-sm font-medium">{t.contact.name}
+          <input name="name" required autocomplete="name" class="field mt-2" />
+        </label>
+        <label class="block text-sm font-medium">{t.contact.email}
+          <input name="email" type="email" required autocomplete="email" class="field mt-2" />
+        </label>
+      </div>
+      <label class="block text-sm font-medium">{t.contact.company}
+        <input name="company" autocomplete="organization" class="field mt-2" />
+      </label>
+      <label class="block text-sm font-medium">{t.contact.message}
+        <textarea name="message" required rows="5" class="field mt-2"></textarea>
+      </label>
+      <button type="submit" class="btn-primary w-full justify-center sm:w-auto">{t.contact.submit} →</button>
+      <p class="text-xs text-ink-soft">{t.contact.note}</p>
+    </form>
+  </section>
+</Base>
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const subject = `Website enquiry — ${d.get('name')}${d.get('company') ? ' (' + d.get('company') + ')' : ''}`;
+    const body = `${d.get('message')}\n\n— ${d.get('name')}\n${d.get('email')}`;
+    window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

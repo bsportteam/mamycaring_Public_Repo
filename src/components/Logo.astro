@@ -1,0 +1,13 @@
+---
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<span class={`inline-flex items-center gap-2.5 font-bold tracking-tight ${cls}`}>
+  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="8" fill="currentColor" />
+    <rect x="7" y="17" width="4" height="8" rx="1" fill="#f2b33d" />
+    <rect x="14" y="12" width="4" height="13" rx="1" fill="#f6f4ee" />
+    <rect x="21" y="7" width="4" height="18" rx="1" fill="#5fc2b2" />
+  </svg>
+  <span>Bsportteam</span>
+</span>
