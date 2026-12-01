@@ -1,8 +1,7 @@
 export const languages = { en: 'English', vi: 'Tiếng Việt' } as const;
 export type Lang = keyof typeof languages;
 
-// TODO(owner): confirm the public contact email before launch.
-export const CONTACT_EMAIL = 'hello@bsportteam.com';
+export const CONTACT_EMAIL = 'minhtranvu1992@gmail.com';
 export const BRAND = 'Bsportteam';
 
 export const routes = {

@@ -30,7 +30,7 @@ English is served at `/`, Vietnamese at `/vi/`. The language switch in the heade
 
 ## Before launch
 
-- [ ] Confirm the contact email in `src/i18n/content.ts` (`CONTACT_EMAIL`)
+- [x] Contact email set in `src/i18n/content.ts` (`CONTACT_EMAIL`)
 - [ ] Add `public/og.png` (1200×630 social preview image)
 - [ ] Replace the mailto contact form with a real endpoint (planned: Supabase)
 - [ ] Add analytics with your own account
