@@ -1,5 +1,4 @@
 ---
-import Logo from './Logo.astro';
 import Arrow from './Arrow.astro';
 import ContactChannels from './ContactChannels.astro';
 import { dict, getLangFromUrl, localePath, CONTACT_EMAIL } from '../i18n/content';
@@ -19,13 +18,22 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
         <a href={localePath(lang, 'contact')} class="btn btn--primary">{t.cta.button}<Arrow /></a>
       </div>
     ) : (
-      <div class="closing__head"><div class="head"><h2 class="closing__name" translate="no">Bsportteam</h2></div></div>
+      <h2 class="sr-only">Bsportteam</h2>
     )}
-    {!onContact && <p class="closing__name closing__name--wide" aria-hidden="true" translate="no">Bsportteam</p>}
+    <div class="bigmark develop" data-develop aria-hidden="true" translate="no">
+      <div class="bigmark__row">
+        <svg class="bigmark__mark" viewBox="0 0 40 40">
+          <rect class="bar" x="4" y="22" width="8" height="14" rx="1.2" fill="currentColor" />
+          <rect class="bar" x="16" y="14" width="8" height="22" rx="1.2" fill="currentColor" />
+          <rect class="bar" x="28" y="12" width="8" height="24" rx="1.2" fill="#bfb21a" />
+          <circle class="ball" cx="32" cy="5.5" r="4" fill="currentColor" />
+        </svg>
+        <span class="bigmark__word">bsport<span>team</span></span>
+      </div>
+    </div>
     <div class="closing__foot">
       <div class="closing__cols">
         <div>
-          <Logo />
           <p class="closing__tag">{t.footer.tagline}</p>
         </div>
         <nav aria-label="Footer">
@@ -49,11 +57,20 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
 <style>
   .closing__wrap { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 64px; }
   .closing__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; }
-  .closing__name { font-family: var(--font-display); font-size: clamp(56px, 13.4vw, 196px); letter-spacing: -0.045em; line-height: 0.9; margin: 0; }
-  .closing__name--wide { color: rgb(232 232 227 / 0.92); }
+  /* The logo set across the wrap: wordmark is 4.77em wide, the mark 0.78em plus a 0.14em gap */
+  .bigmark { container-type: inline-size; color: var(--color-paper); }
+  .bigmark__row { display: flex; align-items: center; gap: 0.14em; font-size: 17.4cqw; line-height: 1; }
+  .bigmark__mark { width: 0.78em; height: 0.78em; flex: none; overflow: visible; }
+  .bigmark__word { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.045em; transform: translateY(-0.04em); }
+  .bigmark__word span { font-weight: 400; color: rgb(232 232 227 / 0.42); }
+  .bigmark .bar, .bigmark .ball { transform-box: fill-box; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bigmark .ball { transform-origin: center; transform: translateY(-140%); opacity: 0; transition: transform 700ms var(--ease-out) 520ms, opacity 300ms ease 520ms; }
+    .bigmark.is-in .ball { transform: none; opacity: 1; }
+  }
   .closing__cols { display: grid; grid-template-columns: 6fr 3fr 3fr; gap: 24px; padding-top: 32px; border-top: 1px solid rgb(232 232 227 / 0.16); }
   .closing__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .closing__tag { margin-top: 16px; color: rgb(232 232 227 / 0.72); max-width: 36ch; }
+  .closing__tag { margin-top: 10px; color: rgb(232 232 227 / 0.72); max-width: 36ch; }
   .link-quiet { display: inline-block; padding-block: 10px; text-decoration: none; color: rgb(232 232 227 / 0.86); transition: color 160ms var(--ease-out); }
   .link-quiet:hover { color: var(--color-brass); }
   .closing__reach { display: grid; gap: 8px; align-content: start; }
