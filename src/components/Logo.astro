@@ -1,9 +1,24 @@
 ---
+// Bsportteam mark: rising bars (data) with a ball (sport). Ink follows currentColor; the last bar is brass.
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
 ---
-<span class={`logo ${cls}`} translate="no">Bsportteam<span class="logo__dot" aria-hidden="true"></span></span>
+<span class={`logo ${cls}`} translate="no">
+  <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+    <rect x="4" y="22" width="8" height="14" rx="1.5" fill="currentColor" />
+    <rect x="16" y="14" width="8" height="22" rx="1.5" fill="currentColor" />
+    <rect x="28" y="12" width="8" height="24" rx="1.5" fill="#bfb21a" />
+    <circle cx="32" cy="5.5" r="4" fill="currentColor" />
+  </svg>
+  <span class="logo__word">bsport<span class="logo__team">team</span></span>
+</span>
 <style>
-  .logo { font-family: var(--font-display); font-size: 26px; letter-spacing: -0.03em; line-height: 1; display: inline-flex; align-items: baseline; gap: 2px; }
-  .logo__dot { width: 7px; height: 7px; border-radius: 1px; background: var(--color-brass); border: 1px solid currentColor; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; line-height: 1; }
+  .logo__mark { width: 30px; height: 30px; flex: none; }
+  .logo__word { font-family: var(--font-sans); font-weight: 500; font-size: 23px; letter-spacing: -0.04em; }
+  .logo__team { font-weight: 400; opacity: 0.55; }
+  @media (max-width: 639px) {
+    .logo__mark { width: 26px; height: 26px; }
+    .logo__word { font-size: 21px; }
+  }
 </style>
