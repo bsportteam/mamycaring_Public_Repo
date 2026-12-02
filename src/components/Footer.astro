@@ -1,29 +1,60 @@
 ---
 import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
 import { dict, getLangFromUrl, localePath, CONTACT_EMAIL } from '../i18n/content';
 const lang = getLangFromUrl(Astro.url);
 const t = dict[lang];
 const year = new Date().getFullYear();
+const onContact = /\/contact\/?$/.test(Astro.url.pathname);
 ---
-<footer class="mt-24 bg-ink text-paper">
-  <div class="container-x grid gap-10 py-14 md:grid-cols-[2fr_1fr_1fr]">
-    <div>
-      <Logo class="text-paper [&_svg_rect:first-child]:fill-[#1b2840]" />
-      <p class="mt-4 max-w-sm text-sm text-paper/70">{t.footer.tagline}</p>
+<footer class="section closing ground-night" id="contact">
+  <div class="wrap closing__wrap">
+    {!onContact ? (
+      <div class="closing__head">
+        <div class="head">
+          <h2>{t.cta.title}</h2>
+          <p>{t.cta.body}</p>
+        </div>
+        <a href={localePath(lang, 'contact')} class="btn btn--primary">{t.cta.button}<Arrow /></a>
+      </div>
+    ) : (
+      <div class="closing__head"><div class="head"><h2 class="closing__name" translate="no">Bsportteam</h2></div></div>
+    )}
+    {!onContact && <p class="closing__name closing__name--wide" aria-hidden="true" translate="no">Bsportteam</p>}
+    <div class="closing__foot">
+      <div class="closing__cols">
+        <div>
+          <Logo />
+          <p class="closing__tag">{t.footer.tagline}</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a class="link-quiet" href={localePath(lang, 'services')}>{t.nav.services}</a></li>
+            <li><a class="link-quiet" href={localePath(lang, 'cases')}>{t.nav.cases}</a></li>
+            <li><a class="link-quiet" href={localePath(lang, 'about')}>{t.nav.about}</a></li>
+            <li><a class="link-quiet" href={localePath(lang, 'contact')}>{t.nav.contact}</a></li>
+          </ul>
+        </nav>
+        <div>
+          <a class="link-quiet" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </div>
+      </div>
+      <p class="closing__legal">© {year} <span translate="no">Bsportteam</span> · bsportteam.com · {t.footer.rights}</p>
     </div>
-    <nav aria-label="Footer">
-      <ul class="space-y-2 text-sm text-paper/80">
-        <li><a class="hover:text-signal" href={localePath(lang, 'services')}>{t.nav.services}</a></li>
-        <li><a class="hover:text-signal" href={localePath(lang, 'cases')}>{t.nav.cases}</a></li>
-        <li><a class="hover:text-signal" href={localePath(lang, 'about')}>{t.nav.about}</a></li>
-        <li><a class="hover:text-signal" href={localePath(lang, 'contact')}>{t.nav.contact}</a></li>
-      </ul>
-    </nav>
-    <div class="text-sm text-paper/80">
-      <a class="hover:text-signal" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-    </div>
-  </div>
-  <div class="border-t border-paper/10">
-    <p class="container-x py-5 font-mono text-xs text-paper/50">© {year} Bsportteam. {t.footer.rights}</p>
   </div>
 </footer>
+
+<style>
+  .closing__wrap { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 64px; }
+  .closing__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .closing__name { font-family: var(--font-display); font-size: clamp(56px, 13.4vw, 196px); letter-spacing: -0.045em; line-height: 0.9; margin: 0; }
+  .closing__name--wide { color: rgb(232 232 227 / 0.92); }
+  .closing__cols { display: grid; grid-template-columns: 6fr 3fr 3fr; gap: 24px; padding-top: 32px; border-top: 1px solid rgb(232 232 227 / 0.16); }
+  .closing__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .closing__tag { margin-top: 16px; color: rgb(232 232 227 / 0.72); max-width: 36ch; }
+  .link-quiet { display: inline-block; padding-block: 10px; text-decoration: none; color: rgb(232 232 227 / 0.86); transition: color 160ms var(--ease-out); }
+  .link-quiet:hover { color: var(--color-brass); }
+  .closing__legal { margin-top: 32px; font-size: 14px; color: rgb(232 232 227 / 0.6); }
+  @media (max-width: 767px) { .closing__cols { grid-template-columns: 1fr; } }
+  @media (max-width: 639px) { .closing__head .btn { width: 100%; } }
+</style>

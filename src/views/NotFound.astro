@@ -2,13 +2,24 @@
 import Base from '../layouts/Base.astro';
 import { dict, getLangFromUrl, localePath } from '../i18n/content';
 const lang = getLangFromUrl(Astro.url);
-const t = dict[lang].notFound;
+const t = dict[lang];
 ---
-<Base title={t.title}>
-  <section class="container-x flex flex-col items-start py-28">
-    <p class="font-mono text-7xl font-bold text-signal">404</p>
-    <h1 class="mt-6 text-3xl">{t.title}</h1>
-    <p class="mt-3 text-ink-soft">{t.body}</p>
-    <a href={localePath(lang, 'home')} class="btn-primary mt-8">← {t.home}</a>
+<Base title={t.notFound.title}>
+  <section class="section page-head" aria-labelledby="nf-title">
+    <div class="wrap nf">
+      <p class="nf__code num" aria-hidden="true">404</p>
+      <h1 id="nf-title">{t.notFound.title}</h1>
+      <p class="nf__body">{t.notFound.body}</p>
+      <div class="btn-row">
+        <a href={localePath(lang, 'home')} class="btn btn--secondary">{t.notFound.home}</a>
+        <a href={localePath(lang, 'services')} class="btn btn--secondary">{t.nav.services}</a>
+      </div>
+    </div>
   </section>
 </Base>
+
+<style>
+  .nf { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .nf__code { font-family: var(--font-display); font-size: clamp(96px, 14vw, 200px); line-height: 0.9; letter-spacing: -0.04em; color: var(--color-brass-deep); }
+  .nf__body { color: var(--color-muted); font-size: var(--t-lead); }
+</style>

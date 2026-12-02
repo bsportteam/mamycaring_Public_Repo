@@ -16,10 +16,10 @@ const enHref = new URL(switchLangPath(Astro.url, 'en'), site).href;
 const viHref = new URL(switchLangPath(Astro.url, 'vi'), site).href;
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-type="service" data-buttons="block" data-radius="soft">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -28,7 +28,9 @@ const viHref = new URL(switchLangPath(Astro.url, 'vi'), site).href;
     <link rel="alternate" hreflang="x-default" href={enHref} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0e1726" />
+    <meta name="theme-color" content="#e8e8e3" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={BRAND} />
     <meta property="og:title" content={fullTitle} />
@@ -47,12 +49,19 @@ const viHref = new URL(switchLangPath(Astro.url, 'vi'), site).href;
       knowsAbout: ['Power BI', 'Microsoft Fabric', 'Azure Data Factory', 'Data warehouse', 'ETL'],
     })} />
   </head>
-  <body class="min-h-dvh flex flex-col">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
-      {lang === 'vi' ? 'Bỏ qua đến nội dung' : 'Skip to content'}
-    </a>
+  <body>
     <Header />
-    <main id="main" class="flex-1"><slot /></main>
+    <main id="main"><slot /></main>
     <Footer />
+    <script>
+      // The work develops once when its section comes into view (the page's one dealt moment).
+      const els = document.querySelectorAll('[data-develop]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }, { threshold: 0.35 });
+        els.forEach((el) => io.observe(el));
+      } else els.forEach((el) => el.classList.add('is-in'));
+    </script>
   </body>
 </html>

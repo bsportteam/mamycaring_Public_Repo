@@ -1,29 +1,54 @@
 ---
 import Base from '../layouts/Base.astro';
-import SectionHead from '../components/SectionHead.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { dict, getLangFromUrl, serviceKeys } from '../i18n/content';
-const t = dict[getLangFromUrl(Astro.url)];
+import Arrow from '../components/Arrow.astro';
+import PipelineViz from '../components/viz/Pipeline.astro';
+import { dict, getLangFromUrl, localePath, serviceKeys } from '../i18n/content';
+const lang = getLangFromUrl(Astro.url);
+const t = dict[lang];
+const included = lang === 'vi' ? 'Mỗi dịch vụ bao gồm' : 'What each service includes';
 ---
 <Base title={t.nav.services} description={t.services.lead}>
-  <section class="container-x pt-16 lg:pt-24">
-    <SectionHead as="h1" eyebrow={t.services.eyebrow} title={t.services.title} lead={t.services.lead} />
-    <div class="mt-14 grid gap-5 md:grid-cols-2">
-      {serviceKeys.map((k, i) => <ServiceCard id={k} index={i} {...t.services.items[k]} />)}
+  <section class="section page-head" aria-labelledby="svc-title">
+    <div class="wrap grid12 split" style="margin-top:0; align-items:center; flex:1">
+      <div class="head" data-enter>
+        <h1 id="svc-title">{t.services.title}</h1>
+        <p>{t.services.lead}</p>
+        <div class="btn-row" style="margin-top:32px">
+          <a href={localePath(lang, 'contact')} class="btn btn--primary">{t.nav.cta}<Arrow /></a>
+        </div>
+      </div>
+      <div class="split__art" data-enter><PipelineViz lang={lang} /></div>
     </div>
   </section>
-  <section class="container-x mt-24">
-    <SectionHead eyebrow={t.process.eyebrow} title={t.process.title} />
-    <ol class="mt-12 grid gap-8 md:grid-cols-4">
-      {t.process.steps.map((s, i) => (
-        <li class="border-t-2 border-ink pt-5">
-          <span class="font-mono text-xs text-flow">{String(i + 1).padStart(2, '0')}</span>
-          <h3 class="mt-2 text-lg">{s.title}</h3>
-          <p class="mt-2 text-sm text-ink-soft">{s.body}</p>
-        </li>
-      ))}
-    </ol>
+
+  <section class="section ground-surface svc-detail" aria-labelledby="inc-title">
+    <div class="wrap">
+      <div class="head"><h2 id="inc-title">{included}</h2></div>
+      <div class="grid12 cols">
+        {serviceKeys.map((k) => {
+          const s = t.services.items[k];
+          return (
+            <article id={k} class="col">
+              <h3>{s.title}</h3>
+              <p class="col__sum">{s.summary}</p>
+              <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
+            </article>
+          );
+        })}
+      </div>
+    </div>
   </section>
-  <CtaBand />
 </Base>
+
+<style>
+  .cols { margin-top: 48px; row-gap: 40px; }
+  .col { grid-column: span 3; scroll-margin-top: calc(var(--nav) + 24px); border-top: 1px solid var(--color-ink); padding-top: 20px; }
+  .col h3 { font-size: 26px; }
+  .col__sum { margin-top: 12px; color: var(--color-muted); }
+  .col ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+  .col li { padding-left: 20px; position: relative; }
+  .col li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 10px; height: 1px; background: var(--color-ink); }
+  @media (max-width: 1279px) { .col { grid-column: span 6; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .svc-detail { --h: 2; } }
+  @media (max-width: 639px) { .col { grid-column: 1 / -1; } }
+</style>

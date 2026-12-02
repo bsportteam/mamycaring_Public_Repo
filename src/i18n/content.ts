@@ -40,25 +40,26 @@ const en = {
     description:
       'Power BI dashboards, Microsoft Fabric and Azure data platforms, ETL pipelines and data-driven apps. Turn scattered data into decisions.',
   },
-  nav: { services: 'Services', cases: 'Case studies', about: 'About', contact: 'Contact', cta: 'Book a call' },
+  nav: { services: 'Services', cases: 'Demo projects', about: 'About', contact: 'Contact', cta: 'Book a free call', menu: 'Menu', close: 'Close menu', home: 'Bsportteam home', skip: 'Skip to content' },
   hero: {
     eyebrow: 'Data engineering · BI · Microsoft stack',
-    title: 'From scattered spreadsheets to decisions you can trust.',
+    title: 'Power BI consultants for growing companies',
     lead:
-      'We design data platforms and Power BI reporting on Microsoft Fabric and Azure — so your team stops reconciling numbers and starts acting on them.',
-    primary: 'Book a free 30-min call',
-    secondary: 'See what we build',
+      'We connect your ERP, CRM and spreadsheets in one Microsoft Fabric or Azure model, then build the Power BI reports your managers open every morning.',
+    primary: 'Book a free call',
+    secondary: 'See demo projects',
+    fact: 'First call: 30 minutes, free. We reply within one business day.',
     stackLabel: 'Built on',
   },
   pipeline: { sources: 'Sources', ingest: 'Ingest', model: 'Model', insight: 'Insight' },
   services: {
     eyebrow: 'Services',
-    title: 'Four ways we help',
-    lead: 'Start with one problem. Each service stands alone, and together they form a complete data platform.',
+    title: 'Four services on the Microsoft data stack',
+    lead: 'Start with the one report that hurts most. Each service stands alone; together they make one data platform.',
     items: {
       powerbi: {
         title: 'Power BI & dashboards',
-        summary: 'Reports people actually open — fast, consistent and built on a clean semantic model.',
+        summary: 'Reports your managers open every day: fast, consistent, and built on one clean semantic model.',
         points: ['Star-schema data models & DAX measures', 'Executive and operational dashboards', 'Row-level security & workspace governance', 'Report performance tuning'],
       },
       fabric: {
@@ -73,7 +74,7 @@ const en = {
       },
       apps: {
         title: 'Data apps & AI',
-        summary: 'Put your data to work inside tools your team uses — from internal apps to AI assistants.',
+        summary: 'Your data inside the tools your team already uses, from internal apps to AI assistants.',
         points: ['Internal web apps on top of your data', 'AI assistants grounded in company documents', 'Forecasting & anomaly detection', 'APIs to share data with partners'],
       },
     } satisfies Record<ServiceKey, { title: string; summary: string; points: string[] }>,
@@ -81,7 +82,8 @@ const en = {
   },
   process: {
     eyebrow: 'How we work',
-    title: 'A clear path from first call to running platform',
+    title: 'How a project runs, in four steps',
+    lead: 'Fixed milestones, a working report early, and a handover your team can run without us.',
     steps: [
       { title: 'Discover', body: 'A short workshop to map your data sources, reports and the decisions they should support.' },
       { title: 'Design', body: 'A target architecture and data model you can review before anything is built.' },
@@ -91,9 +93,9 @@ const en = {
   },
   cases: {
     eyebrow: 'Case studies',
-    title: 'Demo projects',
+    title: 'Three demo projects',
     lead:
-      'These are demonstration projects built on public or synthetic data to show our approach. They are not client engagements.',
+      'Built on public or synthetic data to show how we work. They are demonstrations, not client engagements.',
     badge: 'Demo',
     challenge: 'Challenge',
     approach: 'Approach',
@@ -158,10 +160,21 @@ const en = {
     note: 'The form opens your email app with the message ready to send.',
   },
   cta: {
-    title: 'Ready to make your data useful?',
-    body: 'A free 30-minute call to understand your situation and suggest a first step — no obligation.',
-    button: 'Book a call',
+    title: 'Tell us which report should come first',
+    body: 'A free 30-minute call. We look at your sources and your reports, and suggest the first milestone.',
+    button: 'Book a free call',
   },
+  faq: {
+    title: 'Questions before the first call',
+    items: [
+      { q: 'What do you need from us to start?', a: 'Read access to the data sources, one person who knows the numbers, and the reports or spreadsheets you use today.' },
+      { q: 'Do we need Microsoft Fabric?', a: 'No. Many projects run on Power BI with Azure SQL or SQL Server. We suggest Fabric when data volume or the number of teams makes it worth it.' },
+      { q: 'How is a project priced?', a: 'A fixed price per milestone, agreed after the first call and a short look at your sources.' },
+      { q: 'Who owns the result?', a: 'You do. Everything runs in your Microsoft tenant, and the code, models and documentation are handed over.' },
+      { q: 'Which languages do you work in?', a: 'English and Vietnamese, in meetings, documentation and the reports themselves.' },
+    ],
+  },
+  timeline: { title: 'Example plan', weeks: 'Week', rows: ['Discover', 'Design', 'Build: first report', 'Build: model and pipelines', 'Hand over'] },
   footer: { tagline: 'Data engineering & BI on the Microsoft stack.', rights: 'All rights reserved.' },
   notFound: { title: 'Page not found', body: 'The page you are looking for does not exist or has moved.', home: 'Back to home' },
 };
@@ -174,25 +187,26 @@ const vi: Dict = {
     description:
       'Dashboard Power BI, nền tảng dữ liệu Microsoft Fabric và Azure, ETL pipeline và ứng dụng dữ liệu. Biến dữ liệu rời rạc thành quyết định.',
   },
-  nav: { services: 'Dịch vụ', cases: 'Dự án mẫu', about: 'Giới thiệu', contact: 'Liên hệ', cta: 'Đặt lịch tư vấn' },
+  nav: { services: 'Dịch vụ', cases: 'Dự án demo', about: 'Giới thiệu', contact: 'Liên hệ', cta: 'Đặt lịch gọi miễn phí', menu: 'Menu', close: 'Đóng menu', home: 'Trang chủ Bsportteam', skip: 'Bỏ qua đến nội dung' },
   hero: {
     eyebrow: 'Data engineering · BI · Microsoft stack',
-    title: 'Từ những file Excel rời rạc đến quyết định đáng tin cậy.',
+    title: 'Tư vấn Power BI cho doanh nghiệp vừa và nhỏ',
     lead:
-      'Chúng tôi thiết kế nền tảng dữ liệu và báo cáo Power BI trên Microsoft Fabric và Azure — để đội ngũ của bạn thôi đối chiếu số liệu và bắt đầu hành động.',
-    primary: 'Đặt lịch tư vấn miễn phí 30 phút',
-    secondary: 'Xem chúng tôi làm gì',
+      'Chúng tôi kết nối ERP, CRM và các file Excel vào một mô hình trên Microsoft Fabric hoặc Azure, rồi xây báo cáo Power BI mà quản lý mở mỗi sáng.',
+    primary: 'Đặt lịch gọi miễn phí',
+    secondary: 'Xem dự án demo',
+    fact: 'Buổi gọi đầu tiên: 30 phút, miễn phí. Phản hồi trong một ngày làm việc.',
     stackLabel: 'Công nghệ',
   },
   pipeline: { sources: 'Nguồn', ingest: 'Thu thập', model: 'Mô hình', insight: 'Insight' },
   services: {
     eyebrow: 'Dịch vụ',
-    title: 'Bốn cách chúng tôi hỗ trợ',
-    lead: 'Bắt đầu từ một vấn đề. Mỗi dịch vụ dùng độc lập được, kết hợp lại thành một nền tảng dữ liệu hoàn chỉnh.',
+    title: 'Bốn dịch vụ trên Microsoft data stack',
+    lead: 'Bắt đầu từ báo cáo đang gây khó nhất. Mỗi dịch vụ dùng độc lập được; kết hợp lại thành một nền tảng dữ liệu.',
     items: {
       powerbi: {
         title: 'Power BI & dashboard',
-        summary: 'Báo cáo mà mọi người thực sự mở xem — nhanh, nhất quán, xây trên semantic model sạch.',
+        summary: 'Báo cáo quản lý mở xem mỗi ngày: nhanh, nhất quán, xây trên một semantic model sạch.',
         points: ['Data model dạng star schema & DAX measure', 'Dashboard cho lãnh đạo và vận hành', 'Row-level security & quản trị workspace', 'Tối ưu hiệu năng báo cáo'],
       },
       fabric: {
@@ -207,7 +221,7 @@ const vi: Dict = {
       },
       apps: {
         title: 'Ứng dụng dữ liệu & AI',
-        summary: 'Đưa dữ liệu vào chính công cụ đội ngũ đang dùng — từ app nội bộ đến trợ lý AI.',
+        summary: 'Đưa dữ liệu vào công cụ đội ngũ đang dùng, từ app nội bộ đến trợ lý AI.',
         points: ['Web app nội bộ trên nền dữ liệu của bạn', 'Trợ lý AI dựa trên tài liệu công ty', 'Dự báo & phát hiện bất thường', 'API chia sẻ dữ liệu với đối tác'],
       },
     },
@@ -215,7 +229,8 @@ const vi: Dict = {
   },
   process: {
     eyebrow: 'Cách làm việc',
-    title: 'Lộ trình rõ ràng từ buổi trao đổi đầu tiên đến hệ thống vận hành',
+    title: 'Một dự án diễn ra qua bốn bước',
+    lead: 'Mốc công việc cố định, sớm có báo cáo chạy được, và bàn giao để đội ngũ của bạn tự vận hành.',
     steps: [
       { title: 'Khảo sát', body: 'Một buổi workshop ngắn để nắm nguồn dữ liệu, báo cáo hiện có và các quyết định cần hỗ trợ.' },
       { title: 'Thiết kế', body: 'Kiến trúc và data model để bạn xem xét trước khi bắt tay xây dựng.' },
@@ -225,9 +240,9 @@ const vi: Dict = {
   },
   cases: {
     eyebrow: 'Dự án mẫu',
-    title: 'Dự án demo',
+    title: 'Ba dự án demo',
     lead:
-      'Đây là các dự án minh họa xây trên dữ liệu công khai hoặc dữ liệu giả lập, nhằm thể hiện cách chúng tôi làm việc. Đây không phải dự án của khách hàng.',
+      'Xây trên dữ liệu công khai hoặc dữ liệu giả lập để thể hiện cách chúng tôi làm việc. Đây là bản minh họa, không phải dự án khách hàng.',
     badge: 'Demo',
     challenge: 'Bài toán',
     approach: 'Giải pháp',
@@ -292,10 +307,21 @@ const vi: Dict = {
     note: 'Form sẽ mở ứng dụng email với nội dung đã soạn sẵn.',
   },
   cta: {
-    title: 'Sẵn sàng để dữ liệu phục vụ bạn?',
-    body: 'Buổi trao đổi miễn phí 30 phút để hiểu tình hình và đề xuất bước đầu tiên — không ràng buộc.',
-    button: 'Đặt lịch tư vấn',
+    title: 'Cho chúng tôi biết báo cáo nào cần làm trước',
+    body: 'Buổi gọi 30 phút miễn phí. Chúng tôi xem nguồn dữ liệu và báo cáo hiện có, rồi đề xuất mốc đầu tiên.',
+    button: 'Đặt lịch gọi miễn phí',
   },
+  faq: {
+    title: 'Câu hỏi trước buổi gọi đầu tiên',
+    items: [
+      { q: 'Để bắt đầu, chúng tôi cần chuẩn bị gì?', a: 'Quyền đọc các nguồn dữ liệu, một người nắm rõ số liệu, và các báo cáo hoặc file Excel đang dùng.' },
+      { q: 'Có bắt buộc dùng Microsoft Fabric không?', a: 'Không. Nhiều dự án chạy trên Power BI với Azure SQL hoặc SQL Server. Chúng tôi đề xuất Fabric khi khối lượng dữ liệu hoặc số đội ngũ đủ lớn.' },
+      { q: 'Dự án được báo giá thế nào?', a: 'Giá cố định theo từng mốc, thống nhất sau buổi gọi đầu tiên và một lần xem nhanh nguồn dữ liệu.' },
+      { q: 'Ai sở hữu kết quả?', a: 'Bạn. Mọi thứ chạy trong tenant Microsoft của bạn; code, model và tài liệu đều được bàn giao.' },
+      { q: 'Các bạn làm việc bằng ngôn ngữ nào?', a: 'Tiếng Anh và tiếng Việt, trong họp, tài liệu và cả trong báo cáo.' },
+    ],
+  },
+  timeline: { title: 'Kế hoạch mẫu', weeks: 'Tuần', rows: ['Khảo sát', 'Thiết kế', 'Xây dựng: báo cáo đầu tiên', 'Xây dựng: model và pipeline', 'Bàn giao'] },
   footer: { tagline: 'Data engineering & BI trên Microsoft stack.', rights: 'Bảo lưu mọi quyền.' },
   notFound: { title: 'Không tìm thấy trang', body: 'Trang bạn tìm không tồn tại hoặc đã được di chuyển.', home: 'Về trang chủ' },
 };

@@ -2,12 +2,8 @@
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
 ---
-<span class={`inline-flex items-center gap-2.5 font-bold tracking-tight ${cls}`}>
-  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-    <rect width="32" height="32" rx="8" fill="currentColor" />
-    <rect x="7" y="17" width="4" height="8" rx="1" fill="#f2b33d" />
-    <rect x="14" y="12" width="4" height="13" rx="1" fill="#f6f4ee" />
-    <rect x="21" y="7" width="4" height="18" rx="1" fill="#5fc2b2" />
-  </svg>
-  <span>Bsteam</span>
-</span>
+<span class={`logo ${cls}`} translate="no">Bsteam<span class="logo__dot" aria-hidden="true"></span></span>
+<style>
+  .logo { font-family: var(--font-display); font-size: 26px; letter-spacing: -0.03em; line-height: 1; display: inline-flex; align-items: baseline; gap: 2px; }
+  .logo__dot { width: 7px; height: 7px; border-radius: 1px; background: var(--color-brass); border: 1px solid currentColor; }
+</style>

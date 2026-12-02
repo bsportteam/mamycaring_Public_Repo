@@ -1,9 +1,0 @@
----
-interface Props { eyebrow: string; title: string; lead?: string; as?: 'h1' | 'h2' }
-const { eyebrow, title, lead, as: Tag = 'h2' } = Astro.props;
----
-<div class="max-w-2xl">
-  <p class="eyebrow">{eyebrow}</p>
-  <Tag class:list={['mt-3', Tag === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl']}>{title}</Tag>
-  {lead && <p class="mt-4 text-lg text-ink-soft">{lead}</p>}
-</div>

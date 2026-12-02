@@ -1,17 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
-import SectionHead from '../components/SectionHead.astro';
-import CaseCard from '../components/CaseCard.astro';
-import CtaBand from '../components/CtaBand.astro';
+import WorkThumb from '../components/viz/WorkThumb.astro';
 import { dict, getLangFromUrl } from '../i18n/content';
-const t = dict[getLangFromUrl(Astro.url)];
+const lang = getLangFromUrl(Astro.url);
+const t = dict[lang];
 ---
 <Base title={t.nav.cases} description={t.cases.lead}>
-  <section class="container-x pt-16 lg:pt-24">
-    <SectionHead as="h1" eyebrow={t.cases.eyebrow} title={t.cases.title} lead={t.cases.lead} />
-    <div class="mt-14 grid gap-5 lg:grid-cols-3">
-      {t.cases.items.map((item) => <CaseCard item={item} detailed />)}
-    </div>
-  </section>
-  <CtaBand />
+  {t.cases.items.map((item, i) => (
+    <section id={item.slug} class:list={['section', i === 0 && 'page-head', i === 1 && 'ground-surface']} aria-labelledby={`${item.slug}-title`}>
+      <div class="wrap">
+        {i === 0 && (
+          <div class="head intro" data-enter>
+            <h1>{t.cases.title}</h1>
+            <p>{t.cases.lead}</p>
+          </div>
+        )}
+        <div class="grid12 split case">
+          <div>
+            <p class="case__meta">{item.sector} · {t.cases.badge}</p>
+            <h2 id={`${item.slug}-title`} class="case__title">{item.title}</h2>
+            <dl>
+              <div><dt>{t.cases.challenge}</dt><dd>{item.challenge}</dd></div>
+              <div><dt>{t.cases.approach}</dt><dd>{item.approach}</dd></div>
+              <div><dt>{t.cases.outcome}</dt><dd>{item.outcome}</dd></div>
+            </dl>
+            <ul class="case__stack" aria-label={t.cases.stack}>
+              {item.stack.map((s) => <li translate="no">{s}</li>)}
+            </ul>
+          </div>
+          <div class="split__art"><div class="frame case__frame"><WorkThumb slug={item.slug} lang={lang} /></div></div>
+        </div>
+      </div>
+    </section>
+  ))}
 </Base>
+
+<style>
+  .intro { margin-bottom: 8px; }
+  .case { margin-top: 40px; }
+  .page-head .case { margin-top: 40px; }
+  .case__meta { font-size: 14px; color: var(--color-muted); }
+  .case__title { margin-top: 8px; font-size: clamp(28px, 1.4vw + 18px, 40px); }
+  dl { margin: 24px 0 0; display: grid; gap: 16px; max-width: 56ch; }
+  dt { font-weight: 500; }
+  dd { margin: 2px 0 0; color: var(--color-muted); }
+  .case__stack { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .case__stack li { font-size: 14px; padding: 4px 10px; border: 1px solid var(--color-line); border-radius: var(--r-sm); }
+  .case__frame { height: clamp(300px, 46vh, 440px); }
+  .page-head .case__frame { height: clamp(260px, 34vh, 340px); }
+  .ground-surface .case__frame { background: var(--color-paper); }
+</style>

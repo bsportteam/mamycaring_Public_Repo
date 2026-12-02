@@ -18,8 +18,8 @@
   "homepage": "https://github.com/bsportteam/mamycaring_public_repo#readme",
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "@fontsource/be-vietnam-pro": "^5.3.0",
-    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/hanken-grotesk": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "tailwindcss": "^4.3.5"

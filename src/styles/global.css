@@ -1,43 +1,199 @@
-@import '@fontsource/be-vietnam-pro/400.css';
-@import '@fontsource/be-vietnam-pro/500.css';
-@import '@fontsource/be-vietnam-pro/700.css';
-@import '@fontsource/jetbrains-mono/400.css';
+/*
+  Bsportteam design system.
+  Kind: service (people are hired). Deal: hero split · palette "newsprint and brass" ·
+  type Newsreader (display 400) + Hanken Grotesk (text) · nav-split · footer-columns ·
+  close-word head row (no photograph) · rhythm surface-pairs · buttons block · mark wordmark.
+*/
+@import '@fontsource/newsreader/400.css';
+@import '@fontsource/newsreader/400-italic.css';
+@import '@fontsource/hanken-grotesk/400.css';
+@import '@fontsource/hanken-grotesk/500.css';
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #0e1726;
-  --color-ink-soft: #3a4558;
-  --color-paper: #f6f4ee;
-  --color-card: #ffffff;
-  --color-line: #e3dfd3;
-  --color-signal: #f2b33d;
-  --color-signal-deep: #8a5a00;
-  --color-flow: #1f7a6d;
-  --color-flow-soft: #dcefeb;
+  --color-paper: #e8e8e3;
+  --color-surface: #dcdcd6;
+  --color-card: #f3f3ef;
+  --color-ink: #181715;
+  --color-muted: #55544e;
+  --color-line: rgb(24 23 21 / 0.14);
+  --color-brass: #bfb21a;
+  --color-brass-deep: #6e6608;
+  --color-night: #181715;
 }
+
+:root {
+  --nav: 72px;
+  --padt: 120px;
+  --padb: 72px;
+  --gut: 80px;
+  --hpadb: 64px;
+  --r-lg: 12px;
+  --r-md: 8px;
+  --r-sm: 4px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-h1: clamp(40px, 3.4vw + 12px, 72px);
+  --t-h2: clamp(30px, 1.6vw + 18px, 48px);
+  --t-h3: clamp(22px, 0.5vw + 18px, 28px);
+  --t-lead: clamp(18px, 0.2vw + 17px, 20px);
+  color-scheme: light;
+}
+@media (max-width: 639px) {
+  :root { --nav: 56px; --padt: 96px; --padb: 48px; --gut: 24px; --hpadb: 24px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { :root { --gut: 48px; } }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: var(--nav); -webkit-tap-highlight-color: transparent; }
+  @media (pointer: fine) { html { overscroll-behavior: none; } }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
-    text-rendering: optimizeLegibility;
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.625;
+    -webkit-font-smoothing: antialiased;
+    touch-action: manipulation;
   }
-  h1, h2, h3 { @apply font-bold tracking-tight text-balance; }
-  p { text-wrap: pretty; }
-  :focus-visible { outline: 3px solid var(--color-signal); outline-offset: 3px; border-radius: 4px; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
+    margin: 0;
   }
+  h1 { font-size: var(--t-h1); letter-spacing: -0.03em; }
+  h2 { font-size: var(--t-h2); }
+  h3 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -0.015em; }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: inherit; }
+  ::selection { background: var(--color-brass); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+  input, textarea, button { font: inherit; }
 }
 
-@utility container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-@utility eyebrow { @apply font-mono text-xs uppercase tracking-[0.18em] text-flow; }
-@utility btn { @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors; }
-@utility btn-primary { @apply btn bg-ink text-paper hover:bg-flow; }
-@utility btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-card; }
-@utility card { @apply rounded-2xl border border-line bg-card p-6 sm:p-8; }
-@utility field { @apply w-full rounded-xl border border-line bg-card px-4 py-3 text-ink placeholder:text-ink-soft/60 focus:border-flow focus:outline-none; }
+/* ---------- Layout system: one wrap, sections of one or two screens ---------- */
+@utility wrap { width: min(100% - 2 * var(--gut), 1280px); margin-inline: auto; }
+
+.section {
+  position: relative;
+  padding-top: var(--padt);
+  padding-bottom: var(--padb);
+  display: flex;
+  flex-direction: column;
+}
+.section > .wrap { position: relative; z-index: 1; }
+@media (min-width: 1024px) {
+  .section { min-height: calc(var(--h, 1) * 100svh); }
+}
+@media (max-width: 1023px) { .section { min-height: calc(var(--hm, 1) * 100lvh); } }
+.ground-surface { background: var(--color-surface); }
+.ground-night { background: var(--color-night); color: var(--color-paper); }
+
+.head { max-width: 780px; }
+.head p { margin-top: 20px; font-size: var(--t-lead); line-height: 1.5; color: var(--color-muted); max-width: 60ch; }
+.ground-night .head p { color: rgb(232 232 227 / 0.74); }
+.muted { color: var(--color-muted); }
+
+/* ---------- Buttons (block) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 24px;
+  border-radius: var(--r-sm);
+  font-size: 16px; font-weight: 500; line-height: 1.2; text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn--primary { background: var(--color-brass); color: var(--color-ink); border: 1px solid var(--color-ink); }
+.btn--primary:hover { background: #cfc22a; }
+.btn--secondary { background: transparent; color: inherit; border: 1px solid currentColor; }
+.btn--secondary:hover { background: rgb(24 23 21 / 0.06); }
+.ground-night .btn--secondary:hover { background: rgb(232 232 227 / 0.08); }
+.btn .arrow { width: 16px; height: 16px; flex: none; transition: transform 160ms var(--ease-out); }
+.btn:hover .arrow { transform: translateX(3px); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 639px) { .btn-row .btn { width: 100%; } }
+
+/* Text link with a drawn underline */
+.link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 220ms var(--ease-out);
+  padding-bottom: 2px;
+}
+.link:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+/* ---------- Frames that hold the work (report UIs) ---------- */
+.frame {
+  border: 1px solid var(--color-line);
+  border-radius: var(--r-lg);
+  background: var(--color-card);
+  overflow: hidden;
+}
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Linked tiles lift 2px; their picture zooms inside its frame */
+.tile { display: flex; flex-direction: column; text-decoration: none; transition: transform 220ms var(--ease-out); }
+.tile:hover { transform: translateY(-2px); }
+.tile .frame > * { transition: transform 400ms var(--ease-out); }
+.tile:hover .frame > * { transform: scale(1.025); }
+
+/* ---------- Motion: the hero enters once; the work develops once ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] > * { animation: enter 700ms var(--ease-out) both; }
+  [data-enter] > *:nth-child(2) { animation-delay: 80ms; }
+  [data-enter] > *:nth-child(3) { animation-delay: 160ms; }
+  [data-enter] > *:nth-child(4) { animation-delay: 240ms; }
+  @keyframes enter { from { opacity: 0.001; transform: translateY(14px); } }
+
+  .develop .bar { transform-origin: bottom; transform: scaleY(0.04); transition: transform 900ms var(--ease-out); }
+  .develop.is-in .bar { transform: none; }
+  .develop .bar:nth-child(2) { transition-delay: 60ms; }
+  .develop .bar:nth-child(3) { transition-delay: 120ms; }
+  .develop .bar:nth-child(4) { transition-delay: 180ms; }
+  .develop .bar:nth-child(5) { transition-delay: 240ms; }
+  .develop .bar:nth-child(6) { transition-delay: 300ms; }
+  .develop .bar:nth-child(7) { transition-delay: 360ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Forms ---------- */
+.field-label { display: block; font-size: 14px; font-weight: 500; }
+.field {
+  display: block; width: 100%; margin-top: 8px;
+  min-height: 48px; padding: 12px 14px;
+  border: 1px solid rgb(24 23 21 / 0.28); border-radius: var(--r-sm);
+  background: var(--color-card); color: var(--color-ink); font-size: 16px;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.field::placeholder { color: #6f6e67; }
+.field:hover { border-color: rgb(24 23 21 / 0.5); }
+.field:focus-visible { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px rgb(191 178 26 / 0.6); }
+.field[aria-invalid='true'] { border-color: #a3271b; }
+.field-error { margin-top: 6px; font-size: 14px; color: #8f1f15; }
+
+/* Browser surfaces themed from the palette */
+html { scrollbar-color: rgb(24 23 21 / 0.35) transparent; }
+input, textarea { caret-color: var(--color-ink); }
+
+/* ---------- Shared grid and splits (split line at column 7) ---------- */
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.split { margin-top: 48px; align-items: start; }
+.split > :first-child { grid-column: 1 / span 6; }
+.split > .split__art { grid-column: 7 / span 6; }
+.page-head { padding-top: calc(var(--nav) + 48px); }
+.page-head h1 { max-width: 18ch; }
+@media (max-width: 1023px) {
+  .split > :first-child, .split > .split__art { grid-column: 1 / -1; }
+  .split > .split__art { margin-top: 32px; }
+}

@@ -12,36 +12,91 @@ const links = [
 ];
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
-<header class="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur">
-  <div class="container-x flex h-16 items-center justify-between gap-4">
-    <a href={localePath(lang, 'home')} class="text-ink" aria-label="Bsteam home"><Logo /></a>
-
-    <nav class="hidden md:block" aria-label="Main">
-      <ul class="flex items-center gap-8 text-sm">
-        {links.map((l) => (
-          <li>
-            <a href={l.href} class:list={['transition-colors hover:text-flow', current === l.href ? 'text-flow font-medium' : 'text-ink-soft']}
-               aria-current={current === l.href ? 'page' : undefined}>{l.label}</a>
-          </li>
-        ))}
-      </ul>
+<header class="nav">
+  <div class="wrap nav__row">
+    <a class="skip-link" href="#main">{t.nav.skip}</a>
+    <nav class="nav__links" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class="nav__link" aria-current={current === l.href ? 'page' : undefined}>{l.label}</a>
+      ))}
     </nav>
-
-    <div class="flex items-center gap-3">
-      <a href={switchLangPath(Astro.url, other)} hreflang={other} lang={other}
-         class="rounded-full border border-ink/15 px-3 py-1.5 font-mono text-xs uppercase hover:border-ink"
-         aria-label={other === 'vi' ? 'Xem bằng tiếng Việt' : 'View in English'}>{other}</a>
-      <a href={localePath(lang, 'contact')} class="btn-primary hidden py-2! sm:inline-flex">{t.nav.cta}</a>
-      <details class="relative md:hidden">
-        <summary class="list-none cursor-pointer rounded-full border border-ink/15 p-2" aria-label="Menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </summary>
-        <ul class="absolute right-0 mt-2 w-56 rounded-2xl border border-line bg-card p-2 shadow-lg">
-          {[...links, { href: localePath(lang, 'contact'), label: t.nav.contact }].map((l) => (
-            <li><a href={l.href} class="block rounded-xl px-4 py-3 hover:bg-paper">{l.label}</a></li>
-          ))}
-        </ul>
-      </details>
+    <a href={localePath(lang, 'home')} class="nav__mark" aria-label={t.nav.home}><Logo /></a>
+    <div class="nav__end">
+      <a href={switchLangPath(Astro.url, other)} hreflang={other} lang={other} class="nav__lang">{other === 'vi' ? 'Tiếng Việt' : 'English'}</a>
+      <a href={localePath(lang, 'contact')} class="btn btn--primary nav__cta">{t.nav.cta}</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-label-open={t.nav.menu} data-label-close={t.nav.close}>
+        <span class="nav__toggle-label">{t.nav.menu}</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.5" /></svg>
+      </button>
+    </div>
+  </div>
+  <div id="menu" class="menu" hidden>
+    <div class="wrap menu__inner">
+      {[...links, { href: localePath(lang, 'contact'), label: t.nav.contact }].map((l) => (
+        <a href={l.href} class="menu__link">{l.label}</a>
+      ))}
+      <a href={switchLangPath(Astro.url, other)} hreflang={other} lang={other} class="menu__lang">{other === 'vi' ? 'Tiếng Việt' : 'English'}</a>
+      <a href={localePath(lang, 'contact')} class="btn btn--primary">{t.nav.cta}</a>
     </div>
   </div>
 </header>
+
+<style>
+  .nav {
+    position: fixed; inset: 0 0 auto; z-index: 10;
+    height: var(--nav);
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .nav__row { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; position: relative; }
+  .skip-link {
+    position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    padding: 10px 16px; background: var(--color-ink); color: var(--color-paper);
+    border-radius: var(--r-sm); text-decoration: none; font-weight: 500;
+    opacity: 0; pointer-events: none; z-index: 2;
+  }
+  .skip-link:focus-visible { opacity: 1; pointer-events: auto; }
+  .nav__links { display: flex; gap: 32px; }
+  .nav__link { text-decoration: none; font-size: 15px; color: var(--color-muted); padding-block: 12px; transition: color 160ms var(--ease-out); }
+  .nav__link:hover, .nav__link[aria-current='page'] { color: var(--color-ink); }
+  .nav__link[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .nav__mark { text-decoration: none; justify-self: center; padding: 8px; }
+  .nav__end { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
+  .nav__lang { font-size: 15px; color: var(--color-muted); text-decoration: none; padding-block: 12px; }
+  .nav__lang:hover { color: var(--color-ink); }
+  .nav__toggle { display: none; }
+
+  .menu { position: fixed; inset: var(--nav) 0 0; background: var(--color-paper); overflow-y: auto; overscroll-behavior: contain; }
+  .menu__inner { display: flex; flex-direction: column; padding-block: 32px 48px; gap: 4px; }
+  .menu__link { font-family: var(--font-display); font-size: 32px; letter-spacing: -0.02em; text-decoration: none; padding-block: 10px; border-bottom: 1px solid var(--color-line); }
+  .menu__lang { padding-block: 16px; color: var(--color-muted); text-decoration: none; }
+  .menu .btn { margin-top: 16px; }
+
+  @media (max-width: 1023px) {
+    .nav__row { grid-template-columns: auto 1fr; }
+    .nav__links, .nav__lang, .nav__cta { display: none; }
+    .nav__mark { grid-column: 1; grid-row: 1; justify-self: start; padding-left: 0; }
+    .nav__toggle {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px 0 12px;
+      background: none; border: 0; color: var(--color-ink); font-size: 15px; cursor: pointer;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav__toggle');
+  const menu = document.getElementById('menu');
+  const label = toggle?.querySelector('.nav__toggle-label');
+  const set = (open: boolean) => {
+    if (!toggle || !menu || !label) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    label.textContent = (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '';
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+  toggle?.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { set(false); toggle.focus(); }
+  });
+  matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && set(false));
+</script>

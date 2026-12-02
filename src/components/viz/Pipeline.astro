@@ -1,0 +1,54 @@
+---
+// Still diagram: one input set, one processor, three lanes out. The services section's picture.
+interface Props { lang: 'en' | 'vi' }
+const { lang } = Astro.props;
+const L = lang === 'vi'
+  ? { src: 'Nguồn', pipe: 'Pipeline', lake: 'Lakehouse', model: 'Semantic model', out: 'Đầu ra', srcs: ['ERP', 'CRM', 'Excel', 'API ngân hàng'], outs: ['Báo cáo Power BI', 'App nội bộ', 'Trợ lý AI'], layers: ['Bronze: dữ liệu thô', 'Silver: đã làm sạch', 'Gold: sẵn sàng báo cáo'], sched: 'Chạy hằng đêm, có cảnh báo' }
+  : { src: 'Sources', pipe: 'Pipelines', lake: 'Lakehouse', model: 'Semantic model', out: 'Outputs', srcs: ['ERP', 'CRM', 'Excel', 'Bank API'], outs: ['Power BI reports', 'Internal apps', 'AI assistant'], layers: ['Bronze: raw', 'Silver: cleaned', 'Gold: report-ready'], sched: 'Runs nightly, with alerts' };
+---
+<div class="frame pipe" role="img" aria-label={`${L.src} → ${L.pipe} → ${L.lake} → ${L.model} → ${L.out}`}>
+  <div class="pipe__col">
+    <span class="pipe__label">{L.src}</span>
+    {L.srcs.map((s) => <span class="pipe__node">{s}</span>)}
+  </div>
+  <svg class="pipe__wire" viewBox="0 0 40 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 25 C20 25 20 100 40 100 M0 75 C20 75 20 100 40 100 M0 125 C20 125 20 100 40 100 M0 175 C20 175 20 100 40 100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
+  </svg>
+  <div class="pipe__col pipe__col--main">
+    <span class="pipe__label">{L.pipe} · {L.lake}</span>
+    <div class="pipe__core">
+      {L.layers.map((l, i) => <span class={`pipe__layer pipe__layer--${i}`}>{l}</span>)}
+      <span class="pipe__sched">{L.sched}</span>
+    </div>
+    <span class="pipe__node pipe__node--model">{L.model}</span>
+  </div>
+  <svg class="pipe__wire" viewBox="0 0 40 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 100 C20 100 20 40 40 40 M0 100 L40 100 M0 100 C20 100 20 160 40 160" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
+  </svg>
+  <div class="pipe__col">
+    <span class="pipe__label">{L.out}</span>
+    {L.outs.map((s, i) => <span class={`pipe__node ${i === 0 ? 'pipe__node--lead' : ''}`}>{s}</span>)}
+  </div>
+</div>
+
+<style>
+  .pipe { display: grid; grid-template-columns: 1fr 40px 1.35fr 40px 1fr; align-items: center; padding: 28px 24px; color: var(--color-muted); }
+  .pipe__col { display: flex; flex-direction: column; gap: 10px; color: var(--color-ink); }
+  .pipe__label { font-size: 13px; color: var(--color-muted); margin-bottom: 4px; }
+  .pipe__node { font-size: 14px; padding: 10px 12px; border: 1px solid var(--color-line); border-radius: var(--r-md); background: var(--color-paper); }
+  .pipe__node--lead { background: var(--color-brass); border-color: var(--color-ink); }
+  .pipe__node--model { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); text-align: center; }
+  .pipe__core { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid var(--color-ink); border-radius: var(--r-md); }
+  .pipe__layer { font-size: 14px; padding: 8px 10px; border-radius: var(--r-sm); }
+  .pipe__layer--0 { background: #e3d6c3; }
+  .pipe__layer--1 { background: #d9dad6; }
+  .pipe__layer--2 { background: #e7dd8a; }
+  .pipe__sched { font-size: 13px; color: var(--color-muted); padding-top: 4px; }
+  .pipe__wire { width: 40px; height: 200px; }
+  @media (max-width: 767px) {
+    .pipe { grid-template-columns: 1fr; gap: 16px; }
+    .pipe__wire { display: none; }
+    .pipe__col:not(.pipe__col--main) { flex-direction: row; flex-wrap: wrap; }
+    .pipe__col:not(.pipe__col--main) .pipe__label { width: 100%; }
+  }
+</style>

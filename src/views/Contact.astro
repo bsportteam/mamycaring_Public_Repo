@@ -1,45 +1,106 @@
 ---
 import Base from '../layouts/Base.astro';
-import SectionHead from '../components/SectionHead.astro';
+import Arrow from '../components/Arrow.astro';
 import { dict, getLangFromUrl, CONTACT_EMAIL } from '../i18n/content';
-const t = dict[getLangFromUrl(Astro.url)];
+const lang = getLangFromUrl(Astro.url);
+const t = dict[lang];
+const F = lang === 'vi'
+  ? { phName: 'Nguyễn Văn An', phEmail: 'an@congty.vn', phCompany: 'Tên công ty', phMsg: 'Ví dụ: báo cáo doanh số tuần mất một ngày để làm…',
+      errName: 'Nhập họ tên để chúng tôi biết gọi bạn thế nào.', errEmail: 'Nhập email dạng ten@congty.vn để chúng tôi trả lời.', errMsg: 'Viết vài dòng về báo cáo hoặc dữ liệu bạn muốn cải thiện.',
+      opened: 'Ứng dụng email của bạn đã mở với nội dung soạn sẵn. Bấm gửi ở đó để hoàn tất.', optional: '(không bắt buộc)' }
+  : { phName: 'Lan Nguyen', phEmail: 'lan@company.com', phCompany: 'Company name', phMsg: 'For example: our weekly sales report takes a day to build…',
+      errName: 'Write your name so we know who to reply to.', errEmail: 'Write an email like name@company.com so we can reply.', errMsg: 'Write a few lines about the report or data you want to improve.',
+      opened: 'Your email app opened with the message ready. Press send there to finish.', optional: '(optional)' };
 ---
 <Base title={t.nav.contact} description={t.contact.lead}>
-  <section class="container-x grid gap-12 pt-16 lg:grid-cols-[1fr_1.1fr] lg:pt-24">
-    <div>
-      <SectionHead as="h1" eyebrow={t.contact.eyebrow} title={t.contact.title} lead={t.contact.lead} />
-      <p class="mt-10 text-sm text-ink-soft">{t.contact.alt}</p>
-      <a href={`mailto:${CONTACT_EMAIL}`} class="mt-1 inline-block text-lg font-medium text-flow hover:underline">{CONTACT_EMAIL}</a>
-    </div>
-    <!-- Phase 3: replace mailto with a server endpoint that stores leads (e.g. Supabase) -->
-    <form id="contact-form" class="card space-y-5" data-email={CONTACT_EMAIL}>
-      <div class="grid gap-5 sm:grid-cols-2">
-        <label class="block text-sm font-medium">{t.contact.name}
-          <input name="name" required autocomplete="name" class="field mt-2" />
-        </label>
-        <label class="block text-sm font-medium">{t.contact.email}
-          <input name="email" type="email" required autocomplete="email" class="field mt-2" />
-        </label>
+  <section class="section page-head" aria-labelledby="contact-title">
+    <div class="wrap grid12 split" style="margin-top:0">
+      <div class="head" data-enter>
+        <h1 id="contact-title">{t.contact.title}</h1>
+        <p>{t.contact.lead}</p>
+        <p class="alt">{t.contact.alt} <a class="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       </div>
-      <label class="block text-sm font-medium">{t.contact.company}
-        <input name="company" autocomplete="organization" class="field mt-2" />
-      </label>
-      <label class="block text-sm font-medium">{t.contact.message}
-        <textarea name="message" required rows="5" class="field mt-2"></textarea>
-      </label>
-      <button type="submit" class="btn-primary w-full justify-center sm:w-auto">{t.contact.submit} →</button>
-      <p class="text-xs text-ink-soft">{t.contact.note}</p>
-    </form>
+      <form id="contact-form" class="split__art form" novalidate data-email={CONTACT_EMAIL}
+            data-err-name={F.errName} data-err-email={F.errEmail} data-err-message={F.errMsg} data-opened={F.opened}>
+        <div class="form__row">
+          <div>
+            <label class="field-label" for="f-name">{t.contact.name}</label>
+            <input class="field" id="f-name" name="name" autocomplete="name" required placeholder={F.phName} aria-describedby="e-name" />
+            <p class="field-error" id="e-name" hidden></p>
+          </div>
+          <div>
+            <label class="field-label" for="f-email">{t.contact.email}</label>
+            <input class="field" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required placeholder={F.phEmail} aria-describedby="e-email" />
+            <p class="field-error" id="e-email" hidden></p>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="f-company">{t.contact.company} <span class="opt">{F.optional}</span></label>
+          <input class="field" id="f-company" name="company" autocomplete="organization" placeholder={F.phCompany} />
+        </div>
+        <div>
+          <label class="field-label" for="f-message">{t.contact.message}</label>
+          <textarea class="field" id="f-message" name="message" rows="5" required placeholder={F.phMsg} aria-describedby="e-message"></textarea>
+          <p class="field-error" id="e-message" hidden></p>
+        </div>
+        <div class="form__foot">
+          <button type="submit" class="btn btn--primary">{t.contact.submit}<Arrow /></button>
+          <p class="note">{t.contact.note}</p>
+        </div>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
 </Base>
+
+<style>
+  .alt { font-size: 16px !important; color: var(--color-ink) !important; margin-top: 32px !important; }
+  .form { display: grid; gap: 20px; padding: 32px; background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--r-lg); }
+  .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .opt { font-weight: 400; color: var(--color-muted); }
+  textarea.field { resize: vertical; min-height: 140px; }
+  .form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .note { font-size: 14px; color: var(--color-muted); }
+  .status:empty { display: none; }
+  .status { font-size: 15px; padding: 12px 14px; border-radius: var(--r-sm); background: rgb(191 178 26 / 0.18); }
+  @media (max-width: 639px) {
+    .form { padding: 20px; }
+    .form__row { grid-template-columns: 1fr; }
+    .form__foot .btn { width: 100%; }
+  }
+</style>
+
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const d = new FormData(form);
-    const subject = `Website enquiry — ${d.get('name')}${d.get('company') ? ' (' + d.get('company') + ')' : ''}`;
-    const body = `${d.get('message')}\n\n— ${d.get('name')}\n${d.get('email')}`;
-    window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
+  if (form) {
+    const rules: Record<string, (v: string) => boolean> = {
+      name: (v) => v.trim().length > 0,
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+      message: (v) => v.trim().length > 0,
+    };
+    const show = (name: string, ok: boolean) => {
+      const input = form.elements.namedItem(name) as HTMLInputElement;
+      const err = document.getElementById(`e-${name}`)!;
+      input.setAttribute('aria-invalid', String(!ok));
+      err.hidden = ok;
+      err.textContent = ok ? '' : (form.dataset[`err${name[0].toUpperCase()}${name.slice(1)}`] ?? '');
+      return ok;
+    };
+    for (const name of Object.keys(rules)) {
+      const input = form.elements.namedItem(name) as HTMLInputElement;
+      input.addEventListener('blur', () => input.value && show(name, rules[name](input.value)));
+      input.addEventListener('input', () => input.getAttribute('aria-invalid') === 'true' && rules[name](input.value) && show(name, true));
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bad = Object.keys(rules).filter((n) => !show(n, rules[n]((form.elements.namedItem(n) as HTMLInputElement).value)));
+      if (bad.length) { (form.elements.namedItem(bad[0]) as HTMLElement).focus(); return; }
+      const d = new FormData(form);
+      const get = (k: string) => String(d.get(k) ?? '').trim();
+      const subject = `Website enquiry — ${get('name')}${get('company') ? ' (' + get('company') + ')' : ''}`;
+      const body = `${get('message')}\n\n— ${get('name')}\n${get('email')}`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      form.querySelector('.status')!.textContent = form.dataset.opened ?? '';
+    });
+  }
 </script>
