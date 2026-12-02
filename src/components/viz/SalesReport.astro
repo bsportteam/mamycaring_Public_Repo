@@ -1,0 +1,95 @@
+---
+// The hero picture: the retail demo report as a live Power BI-style canvas. Values are demo data.
+interface Props { lang: 'en' | 'vi' }
+const { lang } = Astro.props;
+const L = lang === 'vi'
+  ? { title: 'Doanh số bán lẻ', demo: 'Dữ liệu demo', region: 'Khu vực: Tất cả', period: 'T1–T7 2026', rev: 'Doanh thu', margin: 'Biên lợi nhuận gộp', stock: 'SKU hết hàng', byMonth: 'Doanh thu theo tháng (tỷ ₫)', top: 'Cửa hàng', months: ['T1','T2','T3','T4','T5','T6','T7'], refresh: 'Làm mới lúc 06:00', sources: '4 nguồn · 0 lỗi', regions: [['Q1','9,8'],['Q3','8,1'],['Q7','7,4'],['Thủ Đức','6,6'],['Gò Vấp','5,4'],['Bình Thạnh','4,9'],['Q10','3,5']] }
+  : { title: 'Retail sales', demo: 'Demo data', region: 'Region: All', period: 'Jan–Jul 2026', rev: 'Revenue', margin: 'Gross margin', stock: 'SKUs out of stock', byMonth: 'Revenue by month (bn ₫)', top: 'Store', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul'], refresh: 'Refreshed 06:00', sources: '4 sources · 0 errors', regions: [['D1','9.8'],['D3','8.1'],['D7','7.4'],['Thu Duc','6.6'],['Go Vap','5.4'],['Binh Thanh','4.9'],['D10','3.5']] };
+const vals = [11.8, 12.6, 13.1, 12.2, 14.0, 14.9, 16.1];
+const max = 17;
+const dec = (s: string) => (lang === 'vi' ? s.replace('.', ',') : s);
+---
+<div class="report">
+  <div class="frame report__frame" role="img" aria-label={`${L.title}: ${L.demo}`}>
+    <div class="report__bar">
+      <span class="report__title">{L.title}</span>
+      <span class="report__chip">{L.demo}</span>
+      <span class="report__filters"><span>{L.region}</span><span>{L.period}</span></span>
+    </div>
+    <div class="report__kpis num">
+      <div><span class="k-label">{L.rev}</span><span class="k-val">{dec('94.7')}<small> bn ₫</small></span><span class="k-delta">+8.3%</span></div>
+      <div><span class="k-label">{L.margin}</span><span class="k-val">{dec('31.4')}%</span><span class="k-delta">+1.2 pt</span></div>
+      <div><span class="k-label">{L.stock}</span><span class="k-val">27</span><span class="k-delta k-delta--down">−9</span></div>
+    </div>
+    <div class="report__body">
+      <div class="report__chart develop is-in">
+        <span class="k-label">{L.byMonth}</span>
+        <div class="bars">
+          {vals.map((v, i) => (
+            <div class="bar-col">
+              <span class="bar-val num">{dec(v.toFixed(1))}</span>
+              <span class={`bar ${i === vals.length - 1 ? 'bar--now' : ''}`} style={`height:${(v / max) * 100}%`}></span>
+              <span class="bar-x">{L.months[i]}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <table class="report__table num">
+        <thead><tr><th>{L.top}</th><th>bn ₫</th></tr></thead>
+        <tbody>{L.regions.map(([r, v]) => <tr><td>{r}</td><td>{v}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </div>
+  <div class="report__float" aria-hidden="true">
+    <span class="dot"></span>
+    <span><strong>{L.refresh}</strong><br />{L.sources}</span>
+  </div>
+</div>
+
+<style>
+  .report { position: relative; padding-left: 40px; padding-bottom: 40px; }
+  .report__frame { box-shadow: 0 1px 2px rgb(24 23 21 / 0.06), 0 24px 48px -24px rgb(24 23 21 / 0.28); }
+  .report__bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--color-line); font-size: 14px; }
+  .report__title { font-weight: 500; }
+  .report__chip { font-size: 13px; padding: 2px 8px; border-radius: 999px; background: rgb(191 178 26 / 0.22); color: #4d4706; }
+  .report__filters { margin-left: auto; display: flex; gap: 8px; color: var(--color-muted); font-size: 13px; }
+  .report__filters span { border: 1px solid var(--color-line); border-radius: var(--r-sm); padding: 3px 8px; }
+  .report__kpis { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--color-line); }
+  .report__kpis > div { padding: 16px 18px; display: grid; gap: 2px; }
+  .report__kpis > div + div { border-left: 1px solid var(--color-line); }
+  .k-label { font-size: 13px; color: var(--color-muted); }
+  .k-val { font-family: var(--font-display); font-size: clamp(24px, 2vw, 32px); letter-spacing: -0.02em; line-height: 1.1; }
+  .k-val small { font-family: var(--font-sans); font-size: 13px; color: var(--color-muted); letter-spacing: 0; }
+  .k-delta { font-size: 13px; color: #2f6b2a; }
+  .k-delta--down { color: #2f6b2a; }
+  .report__body { display: grid; grid-template-columns: 1.7fr 1fr; }
+  .report__chart { padding: 16px 18px 44px; border-right: 1px solid var(--color-line); }
+  .bars { height: clamp(150px, 31vh, 300px); display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; margin-top: 12px; }
+  .bar-col { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+  .bar { display: block; width: 100%; background: rgb(24 23 21 / 0.78); border-radius: 2px 2px 0 0; }
+  .bar--now { background: var(--color-brass); outline: 1px solid var(--color-ink); outline-offset: -1px; }
+  .bar-val { font-size: 13px; color: var(--color-muted); }
+  .bar-x { font-size: 13px; color: var(--color-muted); }
+  .report__table { width: 100%; border-collapse: collapse; font-size: 14px; align-self: start; }
+  .report__table th { text-align: left; font-weight: 500; font-size: 13px; color: var(--color-muted); padding: 16px 18px 8px; }
+  .report__table th:last-child, .report__table td:last-child { text-align: right; }
+  .report__table td { padding: 8px 18px; border-top: 1px solid var(--color-line); }
+  .report__float {
+    position: absolute; left: 0; bottom: 0;
+    display: flex; align-items: center; gap: 12px;
+    background: var(--color-ink); color: var(--color-paper);
+    padding: 14px 18px; border-radius: var(--r-md); font-size: 13px; line-height: 1.4;
+    box-shadow: 0 16px 32px -16px rgb(24 23 21 / 0.5);
+  }
+  .report__float strong { font-weight: 500; font-size: 14px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #9bd18f; flex: none; }
+  @media (max-width: 639px) {
+    .report { padding-left: 0; padding-bottom: 0; }
+    .report__float { display: none; }
+    .report__filters { display: none; }
+    .report__body { grid-template-columns: 1fr; }
+    .report__table { display: none; }
+    .report__chart { border-right: 0; }
+    .report__kpis > div { padding: 12px; }
+  }
+</style>

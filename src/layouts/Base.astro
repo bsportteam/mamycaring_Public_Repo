@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { dict, getLangFromUrl, switchLangPath, BRAND } from '../i18n/content';
+
+interface Props { title?: string; description?: string }
+const lang = getLangFromUrl(Astro.url);
+const t = dict[lang];
+const { title, description = t.meta.description } = Astro.props;
+const fullTitle = title ? `${title} — ${BRAND}` : t.meta.title;
+const site = Astro.site ?? new URL('https://bsportteam.com');
+const cleanPath = Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/$/, '') : '/';
+const canonical = new URL(cleanPath, site).href;
+const enHref = new URL(switchLangPath(Astro.url, 'en'), site).href;
+const viHref = new URL(switchLangPath(Astro.url, 'vi'), site).href;
+---
+<!doctype html>
+<html lang={lang} data-type="service" data-buttons="block" data-radius="soft">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="vi" href={viHref} />
+    <link rel="alternate" hreflang="x-default" href={enHref} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#e8e8e3" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BRAND} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', site).href} />
+    <meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: BRAND,
+      url: site.href,
+      description,
+      areaServed: 'Worldwide',
+      knowsAbout: ['Power BI', 'Microsoft Fabric', 'Azure Data Factory', 'Data warehouse', 'ETL'],
+    })} />
+  </head>
+  <body>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      // The work develops once when its section comes into view (the page's one dealt moment).
+      const els = document.querySelectorAll('[data-develop]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }, { threshold: 0.35 });
+        els.forEach((el) => io.observe(el));
+      } else els.forEach((el) => el.classList.add('is-in'));
+    </script>
+  </body>
+</html>

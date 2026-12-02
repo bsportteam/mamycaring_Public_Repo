@@ -1,0 +1,72 @@
+---
+// One picture per demo project, drawn from its own subject. Values are demo data.
+interface Props { slug: string; lang: 'en' | 'vi' }
+const { slug, lang } = Astro.props;
+const vi = lang === 'vi';
+const stores = vi ? ['Q1', 'Q3', 'Q7', 'Thủ Đức', 'Gò Vấp', 'Bình Thạnh', 'Q10'] : ['D1', 'D3', 'D7', 'Thu Duc', 'Go Vap', 'Binh Thanh', 'D10'];
+const sv = [92, 78, 71, 64, 52, 47, 33];
+const pl = vi
+  ? [['Doanh thu', '12.480', '+3,1%'], ['Giá vốn', '−8.115', '+2,4%'], ['Lợi nhuận gộp', '4.365', '+4,5%'], ['Chi phí vận hành', '−2.910', '+0,8%'], ['EBITDA', '1.455', '+12,6%']]
+  : [['Revenue', '12,480', '+3.1%'], ['Cost of sales', '−8,115', '+2.4%'], ['Gross profit', '4,365', '+4.5%'], ['Operating costs', '−2,910', '+0.8%'], ['EBITDA', '1,455', '+12.6%']];
+const players = [[18, 50], [34, 22], [34, 78], [52, 38], [52, 64], [68, 18], [70, 50], [68, 82], [86, 36], [86, 64]];
+const passes = [[0, 1], [0, 2], [1, 3], [2, 4], [3, 4], [3, 6], [4, 6], [1, 5], [2, 7], [5, 8], [6, 8], [6, 9], [7, 9], [3, 5], [4, 7]];
+const heavy = new Set([5, 6, 10, 11]);
+---
+{slug === 'retail-sales' && (
+  <div class="thumb develop" data-develop>
+    <span class="thumb__cap">{vi ? 'Doanh thu theo cửa hàng' : 'Revenue by store'}</span>
+    <div class="hbars">
+      {stores.map((s, i) => (
+        <div class="hbar"><span class="hbar__name">{s}</span><span class="hbar__track"><span class={`bar ${i === 0 ? 'bar--now' : ''}`} style={`width:${sv[i]}%`}></span></span></div>
+      ))}
+    </div>
+  </div>
+)}
+{slug === 'finance-close' && (
+  <div class="thumb">
+    <span class="thumb__cap">{vi ? 'Kết quả kinh doanh tháng 6 (triệu ₫)' : 'P&L, June (₫ m)'}</span>
+    <table class="pl num">
+      <tbody>{pl.map(([a, b, c], i) => <tr class={i === 4 ? 'pl__total' : ''}><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+    </table>
+    <span class="pl__flag">{vi ? '2 sai lệch cần kiểm tra' : '2 exceptions to review'}</span>
+  </div>
+)}
+{slug === 'football-analytics' && (
+  <div class="thumb thumb--pitch">
+    <span class="thumb__cap">{vi ? 'Mạng lưới chuyền bóng' : 'Passing network'}</span>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="pitch" aria-hidden="true">
+      <rect x="1" y="1" width="98" height="98" fill="none" stroke="currentColor" stroke-width="0.4" vector-effect="non-scaling-stroke" />
+      <line x1="50" y1="1" x2="50" y2="99" stroke="currentColor" stroke-width="0.4" vector-effect="non-scaling-stroke" />
+      <rect x="1" y="30" width="12" height="40" fill="none" stroke="currentColor" stroke-width="0.4" vector-effect="non-scaling-stroke" />
+      <rect x="87" y="30" width="12" height="40" fill="none" stroke="currentColor" stroke-width="0.4" vector-effect="non-scaling-stroke" />
+      {passes.map(([a, b], i) => (
+        <line x1={players[a][0]} y1={players[a][1]} x2={players[b][0]} y2={players[b][1]} stroke={heavy.has(i) ? '#bfb21a' : 'currentColor'} stroke-width={heavy.has(i) ? 3 : 1.2} vector-effect="non-scaling-stroke" opacity={heavy.has(i) ? 1 : 0.55} />
+      ))}
+    </svg>
+    <div class="dots">{players.map(([x, y]) => <span style={`left:${x}%;top:${y}%`}></span>)}</div>
+  </div>
+)}
+
+<style>
+  .thumb { position: relative; height: 100%; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .thumb__cap { font-size: 13px; color: var(--color-muted); }
+  .hbars { display: grid; gap: 9px; }
+  .hbar { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 10px; font-size: 13px; }
+  .hbar__track { height: 14px; }
+  .hbar .bar { display: block; height: 100%; background: rgb(24 23 21 / 0.78); border-radius: 0 2px 2px 0; transform-origin: left; }
+  .hbar .bar--now { background: var(--color-brass); outline: 1px solid var(--color-ink); outline-offset: -1px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .develop .hbar .bar { transform: scaleX(0.04); }
+    .develop.is-in .hbar .bar { transform: none; }
+  }
+  .pl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .pl td { padding: 7px 0; border-bottom: 1px solid var(--color-line); }
+  .pl td:nth-child(2), .pl td:nth-child(3) { text-align: right; }
+  .pl td:nth-child(3) { color: var(--color-muted); width: 64px; }
+  .pl__total td { font-weight: 500; border-bottom: 0; }
+  .pl__flag { align-self: flex-start; font-size: 13px; padding: 3px 10px; border-radius: 999px; background: rgb(163 39 27 / 0.12); color: #7a1e14; }
+  .thumb--pitch { color: rgb(24 23 21 / 0.6); }
+  .pitch { width: 100%; flex: 1; min-height: 150px; }
+  .dots { position: absolute; inset: 50px 18px 18px; pointer-events: none; }
+  .dots span { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--color-ink); border: 2px solid var(--color-card); }
+</style>
