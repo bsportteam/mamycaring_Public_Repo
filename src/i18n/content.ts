@@ -8,7 +8,7 @@ export const BRAND = 'Bsportteam';
  * Phone for Call, Zalo and WhatsApp, in Vietnamese format (e.g. '0901234567').
  * Leave empty and the three buttons stay hidden. ZALO_PHONE / WHATSAPP_PHONE override it when they differ.
  */
-export const CONTACT_PHONE = '';
+export const CONTACT_PHONE = '0393345792';
 export const ZALO_PHONE = '';
 export const WHATSAPP_PHONE = '';
 
