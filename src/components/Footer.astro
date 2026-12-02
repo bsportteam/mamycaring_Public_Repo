@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Arrow from './Arrow.astro';
+import ContactChannels from './ContactChannels.astro';
 import { dict, getLangFromUrl, localePath, CONTACT_EMAIL } from '../i18n/content';
 const lang = getLangFromUrl(Astro.url);
 const t = dict[lang];
@@ -35,8 +36,9 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
             <li><a class="link-quiet" href={localePath(lang, 'contact')}>{t.nav.contact}</a></li>
           </ul>
         </nav>
-        <div>
+        <div class="closing__reach">
           <a class="link-quiet" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <ContactChannels tone="dark" />
         </div>
       </div>
       <p class="closing__legal">© {year} <span translate="no">Bsportteam</span> · bsportteam.com · {t.footer.rights}</p>
@@ -54,6 +56,7 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
   .closing__tag { margin-top: 16px; color: rgb(232 232 227 / 0.72); max-width: 36ch; }
   .link-quiet { display: inline-block; padding-block: 10px; text-decoration: none; color: rgb(232 232 227 / 0.86); transition: color 160ms var(--ease-out); }
   .link-quiet:hover { color: var(--color-brass); }
+  .closing__reach { display: grid; gap: 8px; align-content: start; }
   .closing__legal { margin-top: 32px; font-size: 14px; color: rgb(232 232 227 / 0.6); }
   @media (max-width: 767px) { .closing__cols { grid-template-columns: 1fr; } }
   @media (max-width: 639px) { .closing__head .btn { width: 100%; } }

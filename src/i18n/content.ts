@@ -4,6 +4,28 @@ export type Lang = keyof typeof languages;
 export const CONTACT_EMAIL = 'minhtranvu1992@gmail.com';
 export const BRAND = 'Bsportteam';
 
+/**
+ * Phone for Call, Zalo and WhatsApp, in Vietnamese format (e.g. '0901234567').
+ * Leave empty and the three buttons stay hidden. ZALO_PHONE / WHATSAPP_PHONE override it when they differ.
+ */
+export const CONTACT_PHONE = '';
+export const ZALO_PHONE = '';
+export const WHATSAPP_PHONE = '';
+
+const digits = (p: string) => p.replace(/\D/g, '');
+/** +84 international form without the leading 0 (WhatsApp and tel: links). */
+const intl = (p: string) => { const d = digits(p); return d.startsWith('84') ? d : d.replace(/^0/, '84'); };
+const pretty = (p: string) => { const d = digits(p).replace(/^84/, '0'); return d.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3'); };
+
+export function contactChannels() {
+  const call = CONTACT_PHONE, zalo = ZALO_PHONE || CONTACT_PHONE, wa = WHATSAPP_PHONE || CONTACT_PHONE;
+  return {
+    call: call ? { href: `tel:+${intl(call)}`, label: pretty(call) } : null,
+    zalo: zalo ? { href: `https://zalo.me/${digits(zalo).replace(/^84/, '0')}`, label: pretty(zalo) } : null,
+    whatsapp: wa ? { href: `https://wa.me/${intl(wa)}`, label: pretty(wa) } : null,
+  };
+}
+
 export const routes = {
   home: '/',
   services: '/services',

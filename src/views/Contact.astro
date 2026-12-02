@@ -1,16 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
+import ContactChannels from '../components/ContactChannels.astro';
 import { dict, getLangFromUrl, CONTACT_EMAIL } from '../i18n/content';
 const lang = getLangFromUrl(Astro.url);
 const t = dict[lang];
 const F = lang === 'vi'
-  ? { phName: 'Nguyễn Văn An', phEmail: 'an@congty.vn', phCompany: 'Tên công ty', phMsg: 'Ví dụ: báo cáo doanh số tuần mất một ngày để làm…',
+  ? { phName: 'Nguyễn Văn An', phEmail: 'an@congty.vn', phPhone: '0901 234 567', phCompany: 'Tên công ty', phMsg: 'Ví dụ: báo cáo doanh số tuần mất một ngày để làm…',
+      phone: 'Số điện thoại / Zalo', optional: '(không bắt buộc)', submit: 'Gửi tin nhắn', sending: 'Đang gửi…',
       errName: 'Nhập họ tên để chúng tôi biết gọi bạn thế nào.', errEmail: 'Nhập email dạng ten@congty.vn để chúng tôi trả lời.', errMsg: 'Viết vài dòng về báo cáo hoặc dữ liệu bạn muốn cải thiện.',
-      opened: 'Ứng dụng email của bạn đã mở với nội dung soạn sẵn. Bấm gửi ở đó để hoàn tất.', optional: '(không bắt buộc)' }
-  : { phName: 'Lan Nguyen', phEmail: 'lan@company.com', phCompany: 'Company name', phMsg: 'For example: our weekly sales report takes a day to build…',
+      sent: 'Đã nhận tin nhắn của bạn. Chúng tôi sẽ trả lời trong một ngày làm việc.', failed: 'Chưa gửi được. Thử lại sau ít phút, hoặc gửi email trực tiếp tới', note: 'Chúng tôi chỉ dùng thông tin này để trả lời bạn.', or: 'Hoặc liên hệ trực tiếp' }
+  : { phName: 'Lan Nguyen', phEmail: 'lan@company.com', phPhone: '0901 234 567', phCompany: 'Company name', phMsg: 'For example: our weekly sales report takes a day to build…',
+      phone: 'Phone / Zalo', optional: '(optional)', submit: 'Send message', sending: 'Sending…',
       errName: 'Write your name so we know who to reply to.', errEmail: 'Write an email like name@company.com so we can reply.', errMsg: 'Write a few lines about the report or data you want to improve.',
-      opened: 'Your email app opened with the message ready. Press send there to finish.', optional: '(optional)' };
+      sent: 'Your message is in. We reply within one business day.', failed: 'It did not send. Try again in a few minutes, or email us at', note: 'We only use these details to reply to you.', or: 'Or reach us directly' };
 ---
 <Base title={t.nav.contact} description={t.contact.lead}>
   <section class="section page-head" aria-labelledby="contact-title">
@@ -18,34 +21,49 @@ const F = lang === 'vi'
       <div class="head" data-enter>
         <h1 id="contact-title">{t.contact.title}</h1>
         <p>{t.contact.lead}</p>
-        <p class="alt">{t.contact.alt} <a class="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+        <div class="direct">
+          <p class="direct__label">{F.or}</p>
+          <ContactChannels />
+          <a class="link direct__mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </div>
       </div>
-      <form id="contact-form" class="split__art form" novalidate data-email={CONTACT_EMAIL}
-            data-err-name={F.errName} data-err-email={F.errEmail} data-err-message={F.errMsg} data-opened={F.opened}>
+      <form id="contact-form" class="split__art form" novalidate action="/api/contact" method="post"
+            data-lang={lang} data-err-name={F.errName} data-err-email={F.errEmail} data-err-message={F.errMsg}
+            data-sent={F.sent} data-failed={F.failed} data-email={CONTACT_EMAIL} data-sending={F.sending}>
         <div class="form__row">
           <div>
             <label class="field-label" for="f-name">{t.contact.name}</label>
-            <input class="field" id="f-name" name="name" autocomplete="name" required placeholder={F.phName} aria-describedby="e-name" />
+            <input class="field" id="f-name" name="name" autocomplete="name" required maxlength="120" placeholder={F.phName} aria-describedby="e-name" />
             <p class="field-error" id="e-name" hidden></p>
           </div>
           <div>
             <label class="field-label" for="f-email">{t.contact.email}</label>
-            <input class="field" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required placeholder={F.phEmail} aria-describedby="e-email" />
+            <input class="field" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required maxlength="200" placeholder={F.phEmail} aria-describedby="e-email" />
             <p class="field-error" id="e-email" hidden></p>
           </div>
         </div>
-        <div>
-          <label class="field-label" for="f-company">{t.contact.company} <span class="opt">{F.optional}</span></label>
-          <input class="field" id="f-company" name="company" autocomplete="organization" placeholder={F.phCompany} />
+        <div class="form__row">
+          <div>
+            <label class="field-label" for="f-phone">{F.phone} <span class="opt">{F.optional}</span></label>
+            <input class="field" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder={F.phPhone} />
+          </div>
+          <div>
+            <label class="field-label" for="f-company">{t.contact.company} <span class="opt">{F.optional}</span></label>
+            <input class="field" id="f-company" name="company" autocomplete="organization" maxlength="160" placeholder={F.phCompany} />
+          </div>
         </div>
         <div>
           <label class="field-label" for="f-message">{t.contact.message}</label>
-          <textarea class="field" id="f-message" name="message" rows="5" required placeholder={F.phMsg} aria-describedby="e-message"></textarea>
+          <textarea class="field" id="f-message" name="message" rows="5" required maxlength="4000" placeholder={F.phMsg} aria-describedby="e-message"></textarea>
           <p class="field-error" id="e-message" hidden></p>
         </div>
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Website</label>
+          <input id="f-website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="form__foot">
-          <button type="submit" class="btn btn--primary">{t.contact.submit}<Arrow /></button>
-          <p class="note">{t.contact.note}</p>
+          <button type="submit" class="btn btn--primary"><span class="btn__label">{F.submit}</span><Arrow /></button>
+          <p class="note">{F.note}</p>
         </div>
         <p class="status" role="status" aria-live="polite"></p>
       </form>
@@ -54,15 +72,20 @@ const F = lang === 'vi'
 </Base>
 
 <style>
-  .alt { font-size: 16px !important; color: var(--color-ink) !important; margin-top: 32px !important; }
+  .direct { margin-top: 40px; max-width: 420px; }
+  .direct__label { font-size: 14px !important; color: var(--color-muted) !important; margin: 0 0 12px !important; }
+  .direct__mail { display: inline-block; margin-top: 16px; }
   .form { display: grid; gap: 20px; padding: 32px; background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--r-lg); }
   .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .opt { font-weight: 400; color: var(--color-muted); }
   textarea.field { resize: vertical; min-height: 140px; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .form__foot .btn[aria-busy='true'] { opacity: 0.7; cursor: progress; }
   .note { font-size: 14px; color: var(--color-muted); }
   .status:empty { display: none; }
-  .status { font-size: 15px; padding: 12px 14px; border-radius: var(--r-sm); background: rgb(191 178 26 / 0.18); }
+  .status { font-size: 15px; padding: 12px 14px; border-radius: var(--r-sm); background: rgb(191 178 26 / 0.2); }
+  .status[data-tone='error'] { background: rgb(163 39 27 / 0.1); color: #7a1e14; }
   @media (max-width: 639px) {
     .form { padding: 20px; }
     .form__row { grid-template-columns: 1fr; }
@@ -73,34 +96,54 @@ const F = lang === 'vi'
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   if (form) {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const btnLabel = button.querySelector('.btn__label')!;
+    const idle = btnLabel.textContent;
     const rules: Record<string, (v: string) => boolean> = {
       name: (v) => v.trim().length > 0,
       email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
       message: (v) => v.trim().length > 0,
     };
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
     const show = (name: string, ok: boolean) => {
-      const input = form.elements.namedItem(name) as HTMLInputElement;
       const err = document.getElementById(`e-${name}`)!;
-      input.setAttribute('aria-invalid', String(!ok));
+      field(name).setAttribute('aria-invalid', String(!ok));
       err.hidden = ok;
       err.textContent = ok ? '' : (form.dataset[`err${name[0].toUpperCase()}${name.slice(1)}`] ?? '');
       return ok;
     };
     for (const name of Object.keys(rules)) {
-      const input = form.elements.namedItem(name) as HTMLInputElement;
+      const input = field(name);
       input.addEventListener('blur', () => input.value && show(name, rules[name](input.value)));
       input.addEventListener('input', () => input.getAttribute('aria-invalid') === 'true' && rules[name](input.value) && show(name, true));
     }
-    form.addEventListener('submit', (e) => {
+    const say = (text: string, tone: 'ok' | 'error') => { status.textContent = text; status.dataset.tone = tone; };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const bad = Object.keys(rules).filter((n) => !show(n, rules[n]((form.elements.namedItem(n) as HTMLInputElement).value)));
-      if (bad.length) { (form.elements.namedItem(bad[0]) as HTMLElement).focus(); return; }
-      const d = new FormData(form);
-      const get = (k: string) => String(d.get(k) ?? '').trim();
-      const subject = `Website enquiry — ${get('name')}${get('company') ? ' (' + get('company') + ')' : ''}`;
-      const body = `${get('message')}\n\n— ${get('name')}\n${get('email')}`;
-      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      form.querySelector('.status')!.textContent = form.dataset.opened ?? '';
+      const bad = Object.keys(rules).filter((n) => !show(n, rules[n](field(n).value)));
+      if (bad.length) { field(bad[0]).focus(); return; }
+      const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      button.disabled = true; button.setAttribute('aria-busy', 'true'); btnLabel.textContent = form.dataset.sending ?? '';
+      status.textContent = '';
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...d, lang: form.dataset.lang }) });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          form.reset();
+          say(form.dataset.sent ?? '', 'ok');
+        } else if (res.status === 422 && Array.isArray(body.fields)) {
+          body.fields.forEach((f: string) => show(f, false));
+          field(body.fields[0]).focus();
+        } else {
+          say(`${form.dataset.failed} ${form.dataset.email}.`, 'error');
+        }
+      } catch {
+        say(`${form.dataset.failed} ${form.dataset.email}.`, 'error');
+      } finally {
+        button.disabled = false; button.removeAttribute('aria-busy'); btnLabel.textContent = idle;
+      }
     });
   }
 </script>
