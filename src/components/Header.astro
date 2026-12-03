@@ -1,6 +1,8 @@
 ---
 import Logo from './Logo.astro';
-import { dict, getLangFromUrl, localePath, switchLangPath } from '../i18n/content';
+import BrandIcon from './BrandIcon.astro';
+import ContactChannels from './ContactChannels.astro';
+import { dict, getLangFromUrl, localePath, switchLangPath, contactChannels } from '../i18n/content';
 
 const lang = getLangFromUrl(Astro.url);
 const t = dict[lang];
@@ -11,6 +13,12 @@ const links = [
   { href: localePath(lang, 'about'), label: t.nav.about },
 ];
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const ch = contactChannels();
+const quick = [
+  ch.zalo && { key: 'zalo' as const, href: ch.zalo.href, label: lang === 'vi' ? 'Nhắn Zalo' : 'Message on Zalo', ext: true },
+  ch.whatsapp && { key: 'whatsapp' as const, href: ch.whatsapp.href, label: lang === 'vi' ? 'Nhắn WhatsApp' : 'Message on WhatsApp', ext: true },
+  ch.call && { key: 'call' as const, href: ch.call.href, label: lang === 'vi' ? 'Gọi ' + ch.call.label : 'Call ' + ch.call.label, ext: false },
+].filter(Boolean) as { key: 'zalo' | 'whatsapp' | 'call'; href: string; label: string; ext: boolean }[];
 ---
 <header class="nav">
   <div class="wrap nav__row">
@@ -22,7 +30,14 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     </nav>
     <a href={localePath(lang, 'home')} class="nav__mark" aria-label={t.nav.home}><Logo /></a>
     <div class="nav__end">
-      <a href={switchLangPath(Astro.url, other)} hreflang={other} lang={other} class="nav__lang">{other === 'vi' ? 'Tiếng Việt' : 'English'}</a>
+      <a href={switchLangPath(Astro.url, other)} hreflang={other} lang={other} class="nav__lang" aria-label={other === 'vi' ? 'Tiếng Việt' : 'English'}>{other.toUpperCase()}</a>
+      {quick.length > 0 && (
+        <ul class="nav__quick">
+          {quick.map((q) => (
+            <li><a class={`quick quick--${q.key}`} href={q.href} aria-label={q.label} data-tip={q.label} {...(q.ext ? { target: '_blank', rel: 'noopener' } : {})}><BrandIcon name={q.key} size={q.key === 'zalo' ? 24 : 18} /></a></li>
+          ))}
+        </ul>
+      )}
       <a href={localePath(lang, 'contact')} class="btn btn--primary nav__cta">{t.nav.cta}</a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-label-open={t.nav.menu} data-label-close={t.nav.close}>
         <span class="nav__toggle-label">{t.nav.menu}</span>
@@ -37,6 +52,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
       ))}
       <a href={switchLangPath(Astro.url, other)} hreflang={other} lang={other} class="menu__lang">{other === 'vi' ? 'Tiếng Việt' : 'English'}</a>
       <a href={localePath(lang, 'contact')} class="btn btn--primary">{t.nav.cta}</a>
+      <div class="menu__channels"><ContactChannels /></div>
     </div>
   </div>
 </header>
@@ -56,14 +72,35 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     opacity: 0; pointer-events: none; z-index: 2;
   }
   .skip-link:focus-visible { opacity: 1; pointer-events: auto; }
-  .nav__links { display: flex; gap: 32px; }
-  .nav__link { text-decoration: none; font-size: 15px; color: var(--color-muted); padding-block: 12px; transition: color 160ms var(--ease-out); }
-  .nav__link:hover, .nav__link[aria-current='page'] { color: var(--color-ink); }
-  .nav__link[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  /* Nav links as one pill group: bold, readable, the current page filled in ink */
+  .nav__links { justify-self: start; display: flex; gap: 4px; padding: 4px; border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-card); }
+  .nav__link {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px;
+    text-decoration: none; font-size: 16px; font-weight: 500; color: var(--color-ink); letter-spacing: -0.01em;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .nav__link:hover { background: var(--color-surface); }
+  .nav__link[aria-current='page'] { background: var(--color-ink); color: var(--color-paper); }
   .nav__mark { text-decoration: none; justify-self: center; padding: 8px; }
-  .nav__end { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
-  .nav__lang { font-size: 15px; color: var(--color-muted); text-decoration: none; padding-block: 12px; }
-  .nav__lang:hover { color: var(--color-ink); }
+  .nav__end { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+  .nav__lang { display: inline-grid; place-items: center; min-width: 40px; height: 40px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--color-muted); text-decoration: none; }
+  .nav__lang:hover { color: var(--color-ink); background: var(--color-surface); }
+  .nav__quick { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+  .quick {
+    position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px;
+    color: #fff; text-decoration: none; transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  }
+  .quick--zalo { background: #0068ff; }
+  .quick--whatsapp { background: #25d366; }
+  .quick--call { background: var(--color-ink); color: var(--color-paper); }
+  .quick:hover { transform: translateY(-2px); box-shadow: 0 8px 16px -8px rgb(24 23 21 / 0.5); }
+  .quick:active { transform: scale(0.96); }
+  .quick::after {
+    content: attr(data-tip); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+    white-space: nowrap; font-size: 13px; padding: 6px 10px; border-radius: var(--r-sm);
+    background: var(--color-ink); color: var(--color-paper); opacity: 0; pointer-events: none; transition: opacity 120ms ease 300ms;
+  }
+  .quick:hover::after, .quick:focus-visible::after { opacity: 1; }
   .nav__toggle { display: none; }
 
   .menu { position: fixed; inset: var(--nav) 0 0; background: var(--color-paper); overflow-y: auto; overscroll-behavior: contain; }
@@ -71,10 +108,20 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
   .menu__link { font-family: var(--font-display); font-size: 32px; letter-spacing: -0.02em; text-decoration: none; padding-block: 10px; border-bottom: 1px solid var(--color-line); }
   .menu__lang { padding-block: 16px; color: var(--color-muted); text-decoration: none; }
   .menu .btn { margin-top: 16px; }
+  .menu__channels { margin-top: 24px; }
 
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav__quick { display: none; } }
+  @media (max-width: 379px) {
+    .nav__toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .nav__toggle { padding: 0 10px; min-width: 44px; justify-content: center; }
+  }
   @media (max-width: 1023px) {
-    .nav__row { grid-template-columns: auto 1fr; }
+    .nav__row { grid-template-columns: auto 1fr; gap: 12px; }
     .nav__links, .nav__lang, .nav__cta { display: none; }
+    .nav__quick { display: flex; }
+    .quick--whatsapp { display: none; }
+    .quick::after { display: none; }
+    .nav__end { gap: 8px; }
     .nav__mark { grid-column: 1; grid-row: 1; justify-self: start; padding-left: 0; }
     .nav__toggle {
       display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px 0 12px;
