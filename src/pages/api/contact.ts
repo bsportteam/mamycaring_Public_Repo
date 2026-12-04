@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { CONTACT_EMAIL } from '../../i18n/content';
+import { NOTIFY_INBOX } from '../../i18n/content';
 
 // Runs on demand as a Vercel Function; every other page stays static.
 export const prerender = false;
@@ -7,7 +7,7 @@ export const prerender = false;
 const SUPABASE_URL = import.meta.env.SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.SUPABASE_PUBLISHABLE_KEY;
 const RESEND_API_KEY = import.meta.env.RESEND_API_KEY; // optional: email notification
-const NOTIFY_EMAIL = import.meta.env.NOTIFY_EMAIL || CONTACT_EMAIL;
+const NOTIFY_EMAIL = import.meta.env.NOTIFY_EMAIL || NOTIFY_INBOX;
 const NOTIFY_FROM = import.meta.env.NOTIFY_FROM || 'Bsportteam website <onboarding@resend.dev>';
 
 const json = (status: number, body: Record<string, unknown>) =>
