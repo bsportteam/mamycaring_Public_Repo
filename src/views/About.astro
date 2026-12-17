@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { dict, getLangFromUrl } from '../i18n/content';
 const lang = getLangFromUrl(Astro.url);
 const t = dict[lang];
+const s = t.about.story;
 ---
 <Base title={t.nav.about} description={t.about.body[0]}>
   <section class="section page-head" aria-labelledby="about-title">
@@ -23,6 +24,38 @@ const t = dict[lang];
       </ul>
     </div>
   </section>
+
+  <section class="section ground-surface" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="story-title">{s.title}</h2>
+        <p>{s.lead}</p>
+      </div>
+      <div class="grid12 story">
+        <div class="story__text">
+          <p>{s.body}</p>
+          <p class="story__mark">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="4" y="22" width="8" height="14" rx="1.5" fill="currentColor" />
+              <rect x="16" y="14" width="8" height="22" rx="1.5" fill="currentColor" />
+              <rect x="28" y="12" width="8" height="24" rx="1.5" fill="#bfb21a" />
+              <circle cx="32" cy="5.5" r="4" fill="currentColor" />
+            </svg>
+            <span>{s.mark}</span>
+          </p>
+        </div>
+        <ol class="line develop" data-develop>
+          {s.roles.map((r, i) => (
+            <li class:list={['line__pos', i === s.roles.length - 1 && 'line__pos--score']}>
+              <span class="line__label">{r.pos}</span>
+              <h3>{r.title}</h3>
+              <p>{r.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -34,11 +67,28 @@ const t = dict[lang];
   .values li { border-top: 1px solid var(--color-ink); padding-top: 16px; }
   .values h3 { font-size: 22px; }
   .values p { margin-top: 6px; color: var(--color-muted); }
+
+  /* The story: text left, the line-up right, read left to right like a move up the pitch */
+  .story { margin-top: 48px; row-gap: 40px; align-items: start; }
+  .story__text { grid-column: 1 / span 5; display: grid; gap: 28px; font-size: 18px; line-height: 1.6; max-width: 46ch; }
+  .story__mark { display: flex; align-items: center; gap: 14px; font-size: 16px; color: var(--color-muted); border-top: 1px solid var(--color-line); padding-top: 20px; }
+  .story__mark svg { width: 40px; height: 40px; flex: none; color: var(--color-ink); }
+  .line { grid-column: 7 / span 6; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; counter-reset: pos; }
+  .line__pos { position: relative; background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--r-md); padding: 20px 20px 24px; }
+  .line__pos--score { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+  .line__label { display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 999px; background: rgb(191 178 26 / 0.22); color: #4d4706; }
+  .line__pos--score .line__label { background: var(--color-brass); color: var(--color-ink); }
+  .line h3 { margin-top: 14px; font-size: 22px; }
+  .line p { margin-top: 6px; color: var(--color-muted); }
+  .line__pos--score p { color: rgb(232 232 227 / 0.74); }
+
   @media (max-width: 1023px) {
     .about__body { grid-column: 1 / -1; margin-top: 24px; }
-    .about__values { margin-top: auto; padding-top: 64px; }
-  .about__vt { font-size: 28px; }
+    .story__text, .line { grid-column: 1 / -1; }
     .values { margin-right: 0; }
   }
-  @media (max-width: 639px) { .values li { grid-column: 1 / -1; } }
+  @media (max-width: 639px) {
+    .values li { grid-column: 1 / -1; }
+    .line { grid-template-columns: 1fr; }
+  }
 </style>

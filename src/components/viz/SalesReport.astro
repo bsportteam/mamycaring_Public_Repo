@@ -1,11 +1,11 @@
 ---
-// The hero picture: the retail demo report as a live Power BI-style canvas. Values are demo data.
+// The hero picture: the order-to-profit demo report as a live Power BI-style canvas. Values are demo data.
 interface Props { lang: 'en' | 'vi' }
 const { lang } = Astro.props;
 const L = lang === 'vi'
-  ? { title: 'Doanh số bán lẻ', demo: 'Dữ liệu demo', region: 'Khu vực: Tất cả', period: 'T1–T7 2026', rev: 'Doanh thu', margin: 'Biên lợi nhuận gộp', stock: 'SKU hết hàng', byMonth: 'Doanh thu theo tháng (tỷ ₫)', top: 'Cửa hàng', months: ['T1','T2','T3','T4','T5','T6','T7'], refresh: 'Làm mới lúc 06:00', sources: '4 nguồn · 0 lỗi', regions: [['Q1','9,8'],['Q3','8,1'],['Q7','7,4'],['Thủ Đức','6,6'],['Gò Vấp','5,4'],['Bình Thạnh','4,9'],['Q10','3,5']] }
-  : { title: 'Retail sales', demo: 'Demo data', region: 'Region: All', period: 'Jan–Jul 2026', rev: 'Revenue', margin: 'Gross margin', stock: 'SKUs out of stock', byMonth: 'Revenue by month (bn ₫)', top: 'Store', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul'], refresh: 'Refreshed 06:00', sources: '4 sources · 0 errors', regions: [['D1','9.8'],['D3','8.1'],['D7','7.4'],['Thu Duc','6.6'],['Go Vap','5.4'],['Binh Thanh','4.9'],['D10','3.5']] };
-const vals = [11.8, 12.6, 13.1, 12.2, 14.0, 14.9, 16.1];
+  ? { title: 'Lợi nhuận và dòng tiền', demo: 'Dữ liệu demo', region: 'Công ty: Tất cả', period: 'T1–T7 2026', rev: 'Doanh thu đơn hàng', margin: 'Biên lợi nhuận ròng', stock: 'Công nợ quá hạn', stockUnit: ' tỷ ₫', byMonth: 'Tiền thu về theo tháng (tỷ ₫)', top: 'Lãi gộp', unit: 'tỷ ₫', months: ['T1','T2','T3','T4','T5','T6','T7'], refresh: 'Làm mới lúc 06:00', sources: 'Đơn hàng · Kế toán · Ngân hàng', regions: [['Điện máy','7,9'],['Gia dụng','6,2'],['Thời trang','4,8'],['Mỹ phẩm','3,9'],['Thực phẩm','2,7'],['Văn phòng','1,6'],['Khác','0,9']] }
+  : { title: 'Profit and cash', demo: 'Demo data', region: 'Entity: All', period: 'Jan–Jul 2026', rev: 'Order revenue', margin: 'Net profit margin', stock: 'Overdue receivables', stockUnit: ' bn ₫', byMonth: 'Cash collected by month (bn ₫)', top: 'Gross profit', unit: 'bn ₫', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul'], refresh: 'Refreshed 06:00', sources: 'Orders · Ledger · Bank', regions: [['Electronics','7.9'],['Home','6.2'],['Fashion','4.8'],['Beauty','3.9'],['Food','2.7'],['Stationery','1.6'],['Other','0.9']] };
+const vals = [10.9, 11.7, 12.4, 11.6, 13.2, 14.1, 15.3];
 const max = 17;
 const dec = (s: string) => (lang === 'vi' ? s.replace('.', ',') : s);
 ---
@@ -17,9 +17,9 @@ const dec = (s: string) => (lang === 'vi' ? s.replace('.', ',') : s);
       <span class="report__filters"><span>{L.region}</span><span>{L.period}</span></span>
     </div>
     <div class="report__kpis num">
-      <div><span class="k-label">{L.rev}</span><span class="k-val">{dec('94.7')}<small> bn ₫</small></span><span class="k-delta">+8.3%</span></div>
-      <div><span class="k-label">{L.margin}</span><span class="k-val">{dec('31.4')}%</span><span class="k-delta">+1.2 pt</span></div>
-      <div><span class="k-label">{L.stock}</span><span class="k-val">27</span><span class="k-delta k-delta--down">−9</span></div>
+      <div><span class="k-label">{L.rev}</span><span class="k-val">{dec('94.7')}<small>{L.stockUnit}</small></span><span class="k-delta">{dec('+8.3')}%</span></div>
+      <div><span class="k-label">{L.margin}</span><span class="k-val">{dec('12.6')}%</span><span class="k-delta">{dec('+0.9')} pt</span></div>
+      <div><span class="k-label">{L.stock}</span><span class="k-val">{dec('6.4')}<small>{L.stockUnit}</small></span><span class="k-delta k-delta--down">{dec('−1.1')}</span></div>
     </div>
     <div class="report__body">
       <div class="report__chart develop is-in">
@@ -35,7 +35,7 @@ const dec = (s: string) => (lang === 'vi' ? s.replace('.', ',') : s);
         </div>
       </div>
       <table class="report__table num">
-        <thead><tr><th>{L.top}</th><th>bn ₫</th></tr></thead>
+        <thead><tr><th>{L.top}</th><th>{L.unit}</th></tr></thead>
         <tbody>{L.regions.map(([r, v]) => <tr><td>{r}</td><td>{v}</td></tr>)}</tbody>
       </table>
     </div>
@@ -49,11 +49,11 @@ const dec = (s: string) => (lang === 'vi' ? s.replace('.', ',') : s);
 <style>
   .report { position: relative; padding-left: 40px; padding-bottom: 40px; }
   .report__frame { box-shadow: 0 1px 2px rgb(24 23 21 / 0.06), 0 24px 48px -24px rgb(24 23 21 / 0.28); }
-  .report__bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--color-line); font-size: 14px; }
-  .report__title { font-weight: 500; }
-  .report__chip { font-size: 13px; padding: 2px 8px; border-radius: 999px; background: rgb(191 178 26 / 0.22); color: #4d4706; }
+  .report__bar { display: flex; flex-wrap: wrap; row-gap: 8px; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--color-line); font-size: 14px; }
+  .report__title { font-weight: 500; white-space: nowrap; }
+  .report__chip { white-space: nowrap; font-size: 13px; padding: 2px 8px; border-radius: 999px; background: rgb(191 178 26 / 0.22); color: #4d4706; }
   .report__filters { margin-left: auto; display: flex; gap: 8px; color: var(--color-muted); font-size: 13px; }
-  .report__filters span { border: 1px solid var(--color-line); border-radius: var(--r-sm); padding: 3px 8px; }
+  .report__filters span { white-space: nowrap; border: 1px solid var(--color-line); border-radius: var(--r-sm); padding: 3px 8px; }
   .report__kpis { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--color-line); }
   .report__kpis > div { padding: 16px 18px; display: grid; gap: 2px; }
   .report__kpis > div + div { border-left: 1px solid var(--color-line); }
@@ -74,6 +74,12 @@ const dec = (s: string) => (lang === 'vi' ? s.replace('.', ',') : s);
   .report__table th { text-align: left; font-weight: 500; font-size: 13px; color: var(--color-muted); padding: 16px 18px 8px; }
   .report__table th:last-child, .report__table td:last-child { text-align: right; }
   .report__table td { padding: 8px 18px; border-top: 1px solid var(--color-line); }
+  @media (max-width: 1279px) {
+    .report__body { grid-template-columns: 1.35fr 1fr; }
+    .report__chart { padding-inline: 14px; }
+    .bars { gap: 6px; }
+    .report__table th, .report__table td { padding-inline: 12px; white-space: nowrap; }
+  }
   .report__float {
     position: absolute; left: 0; bottom: 0;
     display: flex; align-items: center; gap: 12px;

@@ -61,16 +61,17 @@ type ServiceKey = 'powerbi' | 'fabric' | 'etl' | 'apps';
 
 const en = {
   meta: {
-    title: 'Bsportteam — Data engineering & Business Intelligence on Microsoft',
+    title: 'Bsportteam — Power BI & Fabric for Finance Teams',
     description:
-      'Power BI dashboards, Microsoft Fabric and Azure data platforms, ETL pipelines and data-driven apps. Turn scattered data into decisions.',
+      'Order, accounting and bank data in one Power BI and Microsoft Fabric model: automated reports on cash flow, profit and cost, from order to profit.',
   },
+  tagline: 'Power BI & Fabric for Finance Teams',
   nav: { services: 'Services', cases: 'Demo projects', about: 'About', contact: 'Contact', cta: 'Book a free call', menu: 'Menu', close: 'Close menu', home: 'Bsportteam home', skip: 'Skip to content' },
   hero: {
-    eyebrow: 'Data engineering · BI · Microsoft stack',
-    title: 'Power BI consultants for growing companies',
+    eyebrow: 'Order → Accounting → Cash flow → Profit',
+    title: 'Finance reporting that runs itself, from order to profit',
     lead:
-      'We connect your ERP, CRM and spreadsheets in one Microsoft Fabric or Azure model, then build the Power BI reports your managers open every morning.',
+      'Your order system, accounting ledger and bank statements, connected in one Power BI and Microsoft Fabric model. Cash flow, profit and cost are ready every morning, without month-end spreadsheets.',
     primary: 'Book a free call',
     secondary: 'See demo projects',
     fact: 'First call: 30 minutes, free. We reply within one business day.',
@@ -79,13 +80,13 @@ const en = {
   pipeline: { sources: 'Sources', ingest: 'Ingest', model: 'Model', insight: 'Insight' },
   services: {
     eyebrow: 'Services',
-    title: 'Four services on the Microsoft data stack',
-    lead: 'Start with the one report that hurts most. Each service stands alone; together they make one data platform.',
+    title: 'Four services for the order-to-profit data flow',
+    lead: 'Start with the report that hurts most, often cash flow or margin. Each service stands alone; together they connect order, ledger, bank and profit.',
     items: {
       powerbi: {
         title: 'Power BI & dashboards',
-        summary: 'Reports your managers open every day: fast, consistent, and built on one clean semantic model.',
-        points: ['Star-schema data models & DAX measures', 'Executive and operational dashboards', 'Row-level security & workspace governance', 'Report performance tuning'],
+        summary: 'Cash flow, P&L and margin reports your finance team opens every day, built on one clean semantic model.',
+        points: ['Cash-flow, P&L and cost reports', 'Profit and margin by product, customer and channel', 'Row-level security & workspace governance', 'Report performance tuning'],
       },
       fabric: {
         title: 'Microsoft Fabric & Azure',
@@ -94,8 +95,8 @@ const en = {
       },
       etl: {
         title: 'ETL & data warehouse',
-        summary: 'Reliable pipelines that load, clean and reconcile data from every system on schedule.',
-        points: ['Data Factory / Fabric pipelines', 'Incremental loads & change data capture', 'Data quality checks & alerting', 'SQL Server & Synapse warehousing'],
+        summary: 'Pipelines that load orders, ledger and bank data on schedule and reconcile them automatically.',
+        points: ['Order-to-cash reconciliation: orders, invoices, payments', 'Data Factory / Fabric pipelines with incremental loads', 'Data quality checks & alerting', 'SQL Server & Synapse warehousing'],
       },
       apps: {
         title: 'Data apps & AI',
@@ -108,7 +109,7 @@ const en = {
   process: {
     eyebrow: 'How we work',
     title: 'How a project runs, in four steps',
-    lead: 'Fixed milestones, a working report early, and a handover your team can run without us.',
+    lead: 'Like a team on match day: one plan, clear roles, and a scoreboard everyone trusts. Fixed milestones, a working report early, and a handover your team can run alone.',
     steps: [
       { title: 'Discover', body: 'A short workshop to map your data sources, reports and the decisions they should support.' },
       { title: 'Design', body: 'A target architecture and data model you can review before anything is built.' },
@@ -128,6 +129,15 @@ const en = {
     stack: 'Stack',
     items: [
       {
+        slug: 'finance-close',
+        title: 'Order-to-cash and month-end close',
+        sector: 'Finance',
+        challenge: 'Accountants match orders, invoices and bank payments by hand in Excel every month.',
+        approach: 'Incremental pipelines land ERP and bank data in a SQL warehouse with automated reconciliation rules.',
+        outcome: 'A P&L and cash-flow report that refreshes itself, with exceptions flagged for review.',
+        stack: ['Azure Data Factory', 'Azure SQL', 'Power BI'],
+      },
+      {
         slug: 'retail-sales',
         title: 'Retail sales command center',
         sector: 'Retail',
@@ -135,15 +145,6 @@ const en = {
         approach: 'A Fabric Lakehouse ingests the sources nightly; a star-schema model feeds one Power BI report for HQ and store managers.',
         outcome: 'One trusted sales number, drill-down from region to SKU, and stock-out alerts.',
         stack: ['Microsoft Fabric', 'Data Factory', 'Power BI', 'DAX'],
-      },
-      {
-        slug: 'finance-close',
-        title: 'Month-end finance close',
-        sector: 'Finance',
-        challenge: 'Accountants reconcile ERP and bank data by hand in Excel every month.',
-        approach: 'Incremental pipelines land ERP and bank data in a SQL warehouse with automated reconciliation rules.',
-        outcome: 'A P&L and cash-flow report that refreshes itself, with exceptions flagged for review.',
-        stack: ['Azure Data Factory', 'Azure SQL', 'Power BI'],
       },
       {
         slug: 'football-analytics',
@@ -159,14 +160,26 @@ const en = {
   },
   about: {
     eyebrow: 'About',
-    title: 'A small, senior team focused on the Microsoft data stack',
+    title: 'A finance data studio on the Microsoft stack',
     body: [
-      'Bsportteam is a data engineering and BI studio. We work hands-on across the Microsoft data platform — Power BI, Fabric, Azure Data Factory and SQL Server — and keep the team small so you always talk to the person doing the work.',
-      'We care about plain-language communication, documentation you can actually use, and solutions your own team can maintain after we leave.',
+      'Bsportteam is a data engineering and BI studio for the order-to-profit flow: order data, accounting, cash flow, and profit and cost. The work runs on the Microsoft data platform: Power BI, Fabric, Azure Data Factory and SQL Server.',
+      'You always talk to the people doing the work, with no account managers in between, and every project is planned and played as one team with yours.',
     ],
+    story: {
+      title: 'Why the name Bsportteam',
+      lead: 'In every sport, a team wins when each player knows their role and plays for the same score. Finance data works the same way.',
+      body: 'Orders, accounting, cash and cost usually sit in different systems, like players who never pass to each other. Bsportteam makes them play as one team, and gives your finance team one scoreboard: cash flow and profit everyone trusts.',
+      roles: [
+        { pos: 'Defence', title: 'Clean data', body: 'Pipelines and checks stop errors before they reach a report.' },
+        { pos: 'Midfield', title: 'One model', body: 'Order, ledger and bank linked in one semantic model.' },
+        { pos: 'Attack', title: 'Reports', body: 'Power BI reports that answer the questions finance asks.' },
+        { pos: 'Scoreboard', title: 'Cash and profit', body: 'One number for cash flow, profit and cost, refreshed every day.' },
+      ],
+      mark: 'The mark tells the same story: rising bars for data, the ball for the team.',
+    },
     valuesTitle: 'What you can expect',
     values: [
-      { title: 'Direct access', body: 'No account managers in between — you work with the engineer.' },
+      { title: 'Direct access', body: 'No account managers in between: you work with the people who build it.' },
       { title: 'Transparent scope', body: 'Fixed milestones and clear estimates before work starts.' },
       { title: 'Ownership', body: 'Your tenant, your code, your data. Everything is handed over.' },
       { title: 'Bilingual', body: 'We work comfortably in English and Vietnamese.' },
@@ -200,7 +213,7 @@ const en = {
     ],
   },
   timeline: { title: 'Example plan', weeks: 'Week', rows: ['Discover', 'Design', 'Build: first report', 'Build: model and pipelines', 'Hand over'] },
-  footer: { tagline: 'Data engineering & BI on the Microsoft stack.', rights: 'All rights reserved.' },
+  footer: { tagline: 'Order, accounting, cash and profit, playing as one team.', rights: 'All rights reserved.' },
   notFound: { title: 'Page not found', body: 'The page you are looking for does not exist or has moved.', home: 'Back to home' },
 };
 
@@ -208,16 +221,17 @@ type Dict = typeof en;
 
 const vi: Dict = {
   meta: {
-    title: 'Bsportteam — Data engineering & Business Intelligence trên nền tảng Microsoft',
+    title: 'Bsportteam — Power BI & Fabric cho đội ngũ tài chính',
     description:
-      'Dashboard Power BI, nền tảng dữ liệu Microsoft Fabric và Azure, ETL pipeline và ứng dụng dữ liệu. Biến dữ liệu rời rạc thành quyết định.',
+      'Dữ liệu đơn hàng, kế toán và ngân hàng trong một mô hình Power BI và Microsoft Fabric: báo cáo dòng tiền, lợi nhuận và chi phí tự động, từ đơn hàng tới lợi nhuận.',
   },
+  tagline: 'Power BI & Fabric cho đội ngũ tài chính',
   nav: { services: 'Dịch vụ', cases: 'Dự án demo', about: 'Giới thiệu', contact: 'Liên hệ', cta: 'Đặt lịch gọi miễn phí', menu: 'Menu', close: 'Đóng menu', home: 'Trang chủ Bsportteam', skip: 'Bỏ qua đến nội dung' },
   hero: {
-    eyebrow: 'Data engineering · BI · Microsoft stack',
-    title: 'Tư vấn Power BI cho doanh nghiệp vừa và nhỏ',
+    eyebrow: 'Đơn hàng → Kế toán → Dòng tiền → Lợi nhuận',
+    title: 'Báo cáo tài chính tự động, từ đơn hàng tới lợi nhuận',
     lead:
-      'Chúng tôi kết nối ERP, CRM và các file Excel vào một mô hình trên Microsoft Fabric hoặc Azure, rồi xây báo cáo Power BI mà quản lý mở mỗi sáng.',
+      'Hệ thống đơn hàng, sổ kế toán và sao kê ngân hàng được nối vào một mô hình Power BI và Microsoft Fabric. Dòng tiền, lợi nhuận và chi phí sẵn sàng mỗi sáng, không còn Excel cuối tháng.',
     primary: 'Đặt lịch gọi miễn phí',
     secondary: 'Xem dự án demo',
     fact: 'Buổi gọi đầu tiên: 30 phút, miễn phí. Phản hồi trong một ngày làm việc.',
@@ -226,13 +240,13 @@ const vi: Dict = {
   pipeline: { sources: 'Nguồn', ingest: 'Thu thập', model: 'Mô hình', insight: 'Insight' },
   services: {
     eyebrow: 'Dịch vụ',
-    title: 'Bốn dịch vụ trên Microsoft data stack',
-    lead: 'Bắt đầu từ báo cáo đang gây khó nhất. Mỗi dịch vụ dùng độc lập được; kết hợp lại thành một nền tảng dữ liệu.',
+    title: 'Bốn dịch vụ cho luồng dữ liệu từ đơn hàng tới lợi nhuận',
+    lead: 'Bắt đầu từ báo cáo đang gây khó nhất, thường là dòng tiền hoặc biên lợi nhuận. Mỗi dịch vụ dùng độc lập được; kết hợp lại thì nối liền đơn hàng, sổ sách, ngân hàng và lợi nhuận.',
     items: {
       powerbi: {
         title: 'Power BI & dashboard',
-        summary: 'Báo cáo quản lý mở xem mỗi ngày: nhanh, nhất quán, xây trên một semantic model sạch.',
-        points: ['Data model dạng star schema & DAX measure', 'Dashboard cho lãnh đạo và vận hành', 'Row-level security & quản trị workspace', 'Tối ưu hiệu năng báo cáo'],
+        summary: 'Báo cáo dòng tiền, P&L và biên lợi nhuận mà phòng tài chính mở mỗi ngày, xây trên một semantic model sạch.',
+        points: ['Báo cáo dòng tiền, P&L và chi phí', 'Lợi nhuận và biên lãi theo sản phẩm, khách hàng, kênh', 'Row-level security & quản trị workspace', 'Tối ưu hiệu năng báo cáo'],
       },
       fabric: {
         title: 'Microsoft Fabric & Azure',
@@ -241,8 +255,8 @@ const vi: Dict = {
       },
       etl: {
         title: 'ETL & data warehouse',
-        summary: 'Pipeline ổn định, tự động nạp, làm sạch và đối soát dữ liệu từ mọi hệ thống theo lịch.',
-        points: ['Data Factory / Fabric pipeline', 'Incremental load & change data capture', 'Kiểm tra chất lượng dữ liệu & cảnh báo', 'Data warehouse trên SQL Server & Synapse'],
+        summary: 'Pipeline tự động nạp đơn hàng, sổ kế toán và dữ liệu ngân hàng theo lịch, rồi đối soát với nhau.',
+        points: ['Đối soát order-to-cash: đơn hàng, hóa đơn, thanh toán', 'Data Factory / Fabric pipeline với incremental load', 'Kiểm tra chất lượng dữ liệu & cảnh báo', 'Data warehouse trên SQL Server & Synapse'],
       },
       apps: {
         title: 'Ứng dụng dữ liệu & AI',
@@ -255,7 +269,7 @@ const vi: Dict = {
   process: {
     eyebrow: 'Cách làm việc',
     title: 'Một dự án diễn ra qua bốn bước',
-    lead: 'Mốc công việc cố định, sớm có báo cáo chạy được, và bàn giao để đội ngũ của bạn tự vận hành.',
+    lead: 'Như một đội bóng trong ngày thi đấu: một kế hoạch, vai trò rõ ràng, và một bảng tỷ số ai cũng tin. Mốc công việc cố định, sớm có báo cáo chạy được, bàn giao để đội của bạn tự vận hành.',
     steps: [
       { title: 'Khảo sát', body: 'Một buổi workshop ngắn để nắm nguồn dữ liệu, báo cáo hiện có và các quyết định cần hỗ trợ.' },
       { title: 'Thiết kế', body: 'Kiến trúc và data model để bạn xem xét trước khi bắt tay xây dựng.' },
@@ -275,6 +289,15 @@ const vi: Dict = {
     stack: 'Công nghệ',
     items: [
       {
+        slug: 'finance-close',
+        title: 'Order-to-cash và khóa sổ cuối tháng',
+        sector: 'Tài chính',
+        challenge: 'Kế toán đối chiếu đơn hàng, hóa đơn và thanh toán ngân hàng thủ công bằng Excel mỗi tháng.',
+        approach: 'Pipeline incremental đưa dữ liệu ERP và ngân hàng vào SQL warehouse, áp dụng quy tắc đối soát tự động.',
+        outcome: 'Báo cáo P&L và dòng tiền tự cập nhật, các sai lệch được đánh dấu để kiểm tra.',
+        stack: ['Azure Data Factory', 'Azure SQL', 'Power BI'],
+      },
+      {
         slug: 'retail-sales',
         title: 'Trung tâm điều hành doanh số bán lẻ',
         sector: 'Bán lẻ',
@@ -282,15 +305,6 @@ const vi: Dict = {
         approach: 'Fabric Lakehouse nạp dữ liệu hằng đêm; data model star schema cung cấp một báo cáo Power BI duy nhất cho văn phòng và quản lý cửa hàng.',
         outcome: 'Một con số doanh thu đáng tin cậy, drill-down từ vùng đến SKU, cảnh báo hết hàng.',
         stack: ['Microsoft Fabric', 'Data Factory', 'Power BI', 'DAX'],
-      },
-      {
-        slug: 'finance-close',
-        title: 'Khóa sổ tài chính cuối tháng',
-        sector: 'Tài chính',
-        challenge: 'Kế toán đối chiếu dữ liệu ERP và ngân hàng thủ công bằng Excel mỗi tháng.',
-        approach: 'Pipeline incremental đưa dữ liệu ERP và ngân hàng vào SQL warehouse, áp dụng quy tắc đối soát tự động.',
-        outcome: 'Báo cáo P&L và dòng tiền tự cập nhật, các sai lệch được đánh dấu để kiểm tra.',
-        stack: ['Azure Data Factory', 'Azure SQL', 'Power BI'],
       },
       {
         slug: 'football-analytics',
@@ -306,14 +320,26 @@ const vi: Dict = {
   },
   about: {
     eyebrow: 'Giới thiệu',
-    title: 'Đội ngũ nhỏ, giàu kinh nghiệm, tập trung vào Microsoft data stack',
+    title: 'Studio dữ liệu tài chính trên Microsoft stack',
     body: [
-      'Bsportteam là studio về data engineering và BI. Chúng tôi trực tiếp làm việc trên nền tảng dữ liệu Microsoft — Power BI, Fabric, Azure Data Factory và SQL Server — và giữ đội ngũ nhỏ để bạn luôn trao đổi với chính người làm.',
-      'Chúng tôi coi trọng giao tiếp dễ hiểu, tài liệu dùng được thật sự, và giải pháp mà đội ngũ của bạn có thể tự duy trì sau khi bàn giao.',
+      'Bsportteam là studio data engineering và BI cho luồng từ đơn hàng tới lợi nhuận: dữ liệu đơn hàng, kế toán, dòng tiền, lợi nhuận và chi phí. Mọi thứ chạy trên nền tảng dữ liệu Microsoft: Power BI, Fabric, Azure Data Factory và SQL Server.',
+      'Bạn luôn trao đổi trực tiếp với người làm, không qua trung gian, và mỗi dự án được lên kế hoạch và triển khai như một đội cùng với đội của bạn.',
     ],
+    story: {
+      title: 'Vì sao tên là Bsportteam',
+      lead: 'Trong mọi môn thể thao, một đội thắng khi mỗi người hiểu vai trò của mình và cùng chơi vì một tỷ số. Dữ liệu tài chính cũng vậy.',
+      body: 'Đơn hàng, kế toán, dòng tiền và chi phí thường nằm ở các hệ thống khác nhau, như những cầu thủ không chuyền bóng cho nhau. Bsportteam giúp chúng chơi như một đội, và cho phòng tài chính một bảng tỷ số chung: dòng tiền và lợi nhuận mà ai cũng tin.',
+      roles: [
+        { pos: 'Hàng thủ', title: 'Dữ liệu sạch', body: 'Pipeline và quy tắc kiểm tra chặn lỗi trước khi vào báo cáo.' },
+        { pos: 'Tuyến giữa', title: 'Một mô hình', body: 'Đơn hàng, sổ kế toán và ngân hàng nối trong một semantic model.' },
+        { pos: 'Hàng công', title: 'Báo cáo', body: 'Báo cáo Power BI trả lời đúng câu hỏi của phòng tài chính.' },
+        { pos: 'Bảng tỷ số', title: 'Dòng tiền và lợi nhuận', body: 'Một con số cho dòng tiền, lợi nhuận và chi phí, cập nhật mỗi ngày.' },
+      ],
+      mark: 'Logo kể cùng câu chuyện: các cột tăng dần là dữ liệu, quả bóng là tinh thần đội.',
+    },
     valuesTitle: 'Bạn có thể kỳ vọng',
     values: [
-      { title: 'Làm việc trực tiếp', body: 'Không qua trung gian — bạn trao đổi thẳng với kỹ sư.' },
+      { title: 'Làm việc trực tiếp', body: 'Không qua trung gian: bạn trao đổi thẳng với người trực tiếp xây dựng.' },
       { title: 'Phạm vi minh bạch', body: 'Mốc công việc cố định, ước tính rõ ràng trước khi bắt đầu.' },
       { title: 'Quyền sở hữu', body: 'Tenant, code và dữ liệu là của bạn. Mọi thứ đều được bàn giao.' },
       { title: 'Song ngữ', body: 'Làm việc thoải mái bằng tiếng Anh và tiếng Việt.' },
@@ -347,7 +373,7 @@ const vi: Dict = {
     ],
   },
   timeline: { title: 'Kế hoạch mẫu', weeks: 'Tuần', rows: ['Khảo sát', 'Thiết kế', 'Xây dựng: báo cáo đầu tiên', 'Xây dựng: model và pipeline', 'Bàn giao'] },
-  footer: { tagline: 'Data engineering & BI trên Microsoft stack.', rights: 'Bảo lưu mọi quyền.' },
+  footer: { tagline: 'Đơn hàng, kế toán, dòng tiền và lợi nhuận, chơi như một đội.', rights: 'Bảo lưu mọi quyền.' },
   notFound: { title: 'Không tìm thấy trang', body: 'Trang bạn tìm không tồn tại hoặc đã được di chuyển.', home: 'Về trang chủ' },
 };
 
