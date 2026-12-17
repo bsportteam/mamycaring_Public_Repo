@@ -3,8 +3,8 @@
 interface Props { lang: 'en' | 'vi' }
 const { lang } = Astro.props;
 const L = lang === 'vi'
-  ? { src: 'Nguồn', pipe: 'Pipeline', lake: 'Lakehouse', model: 'Semantic model', out: 'Đầu ra', srcs: ['ERP', 'CRM', 'Excel', 'API ngân hàng'], outs: ['Báo cáo Power BI', 'App nội bộ', 'Trợ lý AI'], layers: ['Bronze: dữ liệu thô', 'Silver: đã làm sạch', 'Gold: sẵn sàng báo cáo'], sched: 'Chạy hằng đêm, có cảnh báo' }
-  : { src: 'Sources', pipe: 'Pipelines', lake: 'Lakehouse', model: 'Semantic model', out: 'Outputs', srcs: ['ERP', 'CRM', 'Excel', 'Bank API'], outs: ['Power BI reports', 'Internal apps', 'AI assistant'], layers: ['Bronze: raw', 'Silver: cleaned', 'Gold: report-ready'], sched: 'Runs nightly, with alerts' };
+  ? { src: 'Nguồn', pipe: 'Pipeline', lake: 'Lakehouse', model: 'Semantic model', out: 'Đầu ra', srcs: ['Đơn hàng', 'Sổ kế toán (ERP)', 'Sao kê ngân hàng', 'Excel chi phí'], outs: ['Dòng tiền & P&L', 'Lợi nhuận theo sản phẩm', 'Cảnh báo công nợ'], layers: ['Bronze: dữ liệu thô', 'Silver: đã làm sạch', 'Gold: sẵn sàng báo cáo'], sched: 'Chạy hằng đêm, có cảnh báo' }
+  : { src: 'Sources', pipe: 'Pipelines', lake: 'Lakehouse', model: 'Semantic model', out: 'Outputs', srcs: ['Orders', 'Ledger (ERP)', 'Bank statements', 'Cost sheets'], outs: ['Cash flow & P&L', 'Profit by product', 'Overdue alerts'], layers: ['Bronze: raw', 'Silver: cleaned', 'Gold: report-ready'], sched: 'Runs nightly, with alerts' };
 ---
 <div class="frame pipe" role="img" aria-label={`${L.src} → ${L.pipe} → ${L.lake} → ${L.model} → ${L.out}`}>
   <div class="pipe__col">
