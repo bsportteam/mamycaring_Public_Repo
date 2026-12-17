@@ -160,10 +160,10 @@ const en = {
   },
   about: {
     eyebrow: 'About',
-    title: 'A finance data studio, run by one engineer today',
+    title: 'A two-person finance data studio',
     body: [
       'Bsportteam is a data engineering and BI studio for the order-to-profit flow: order data, accounting, cash flow, and profit and cost. The work runs on the Microsoft data platform: Power BI, Fabric, Azure Data Factory and SQL Server.',
-      'Today Bsportteam is one data engineer, so you always talk to the person doing the work. As projects grow, the team will grow, playing the same way.',
+      'Today Bsportteam is a team of two, so you always talk to the people doing the work. As projects grow, the team will grow, playing the same way.',
     ],
     story: {
       title: 'Why the name Bsportteam',
@@ -179,7 +179,7 @@ const en = {
     },
     valuesTitle: 'What you can expect',
     values: [
-      { title: 'Direct access', body: 'No account managers in between: you work with the engineer who builds it.' },
+      { title: 'Direct access', body: 'No account managers in between: you work with the people who build it.' },
       { title: 'Transparent scope', body: 'Fixed milestones and clear estimates before work starts.' },
       { title: 'Ownership', body: 'Your tenant, your code, your data. Everything is handed over.' },
       { title: 'Bilingual', body: 'We work comfortably in English and Vietnamese.' },
@@ -209,7 +209,7 @@ const en = {
       { q: 'Do we need Microsoft Fabric?', a: 'No. Many projects run on Power BI with Azure SQL or SQL Server. We suggest Fabric when data volume or the number of teams makes it worth it.' },
       { q: 'How is a project priced?', a: 'A fixed price per milestone, agreed after the first call and a short look at your sources.' },
       { q: 'Who owns the result?', a: 'You do. Everything runs in your Microsoft tenant, and the code, models and documentation are handed over.' },
-      { q: 'Who will I work with?', a: 'Bsportteam is one data engineer today, who runs every project end to end. If a project needs more hands, you agree on who joins before they start.' },
+      { q: 'Who will I work with?', a: 'Bsportteam is a team of two today, and we run every project end to end ourselves. If a project needs more hands, you agree on who joins before they start.' },
       { q: 'Which languages do you work in?', a: 'English and Vietnamese, in meetings, documentation and the reports themselves.' },
     ],
   },
@@ -321,10 +321,10 @@ const vi: Dict = {
   },
   about: {
     eyebrow: 'Giới thiệu',
-    title: 'Studio dữ liệu tài chính, hiện do một kỹ sư vận hành',
+    title: 'Studio dữ liệu tài chính hai thành viên',
     body: [
       'Bsportteam là studio data engineering và BI cho luồng từ đơn hàng tới lợi nhuận: dữ liệu đơn hàng, kế toán, dòng tiền, lợi nhuận và chi phí. Mọi thứ chạy trên nền tảng dữ liệu Microsoft: Power BI, Fabric, Azure Data Factory và SQL Server.',
-      'Hiện Bsportteam là một kỹ sư dữ liệu, nên bạn luôn trao đổi trực tiếp với người làm. Khi dự án lớn dần, đội ngũ sẽ lớn theo, với cùng một cách chơi.',
+      'Hiện Bsportteam có hai thành viên, nên bạn luôn trao đổi trực tiếp với người làm. Khi dự án lớn dần, đội ngũ sẽ lớn theo, với cùng một cách chơi.',
     ],
     story: {
       title: 'Vì sao tên là Bsportteam',
@@ -340,7 +340,7 @@ const vi: Dict = {
     },
     valuesTitle: 'Bạn có thể kỳ vọng',
     values: [
-      { title: 'Làm việc trực tiếp', body: 'Không qua trung gian: bạn trao đổi thẳng với kỹ sư trực tiếp xây dựng.' },
+      { title: 'Làm việc trực tiếp', body: 'Không qua trung gian: bạn trao đổi thẳng với người trực tiếp xây dựng.' },
       { title: 'Phạm vi minh bạch', body: 'Mốc công việc cố định, ước tính rõ ràng trước khi bắt đầu.' },
       { title: 'Quyền sở hữu', body: 'Tenant, code và dữ liệu là của bạn. Mọi thứ đều được bàn giao.' },
       { title: 'Song ngữ', body: 'Làm việc thoải mái bằng tiếng Anh và tiếng Việt.' },
@@ -370,7 +370,7 @@ const vi: Dict = {
       { q: 'Có bắt buộc dùng Microsoft Fabric không?', a: 'Không. Nhiều dự án chạy trên Power BI với Azure SQL hoặc SQL Server. Chúng tôi đề xuất Fabric khi khối lượng dữ liệu hoặc số đội ngũ đủ lớn.' },
       { q: 'Dự án được báo giá thế nào?', a: 'Giá cố định theo từng mốc, thống nhất sau buổi gọi đầu tiên và một lần xem nhanh nguồn dữ liệu.' },
       { q: 'Ai sở hữu kết quả?', a: 'Bạn. Mọi thứ chạy trong tenant Microsoft của bạn; code, model và tài liệu đều được bàn giao.' },
-      { q: 'Tôi sẽ làm việc với ai?', a: 'Hiện Bsportteam là một kỹ sư dữ liệu, trực tiếp làm toàn bộ dự án. Nếu dự án cần thêm người, hai bên thống nhất ai tham gia trước khi bắt đầu.' },
+      { q: 'Tôi sẽ làm việc với ai?', a: 'Hiện Bsportteam có hai thành viên, tự làm toàn bộ dự án từ đầu đến cuối. Nếu dự án cần thêm người, hai bên thống nhất ai tham gia trước khi bắt đầu.' },
       { q: 'Các bạn làm việc bằng ngôn ngữ nào?', a: 'Tiếng Anh và tiếng Việt, trong họp, tài liệu và cả trong báo cáo.' },
     ],
   },
