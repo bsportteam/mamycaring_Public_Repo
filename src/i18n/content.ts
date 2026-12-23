@@ -119,7 +119,7 @@ const en = {
   },
   cases: {
     eyebrow: 'Case studies',
-    title: 'Three demo projects',
+    title: 'Demo projects',
     lead:
       'Built on public or synthetic data to show how we work. They are demonstrations, not client engagements.',
     badge: 'Demo',
@@ -279,7 +279,7 @@ const vi: Dict = {
   },
   cases: {
     eyebrow: 'Dự án mẫu',
-    title: 'Ba dự án demo',
+    title: 'Dự án demo',
     lead:
       'Xây trên dữ liệu công khai hoặc dữ liệu giả lập để thể hiện cách chúng tôi làm việc. Đây là bản minh họa, không phải dự án khách hàng.',
     badge: 'Demo',
