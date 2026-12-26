@@ -1,10 +1,8 @@
 export const languages = { en: 'English', vi: 'Tiếng Việt' } as const;
 export type Lang = keyof typeof languages;
 
-/** Public address shown on the site; forwards to the Gmail inbox below. */
+/** Public address shown on the site; forwards to a private inbox. */
 export const CONTACT_EMAIL = 'hello@bsportteam.com';
-/** Private inbox for contact-form notifications (never shown on the site). */
-export const NOTIFY_INBOX = 'minhtranvu1992@gmail.com';
 export const BRAND = 'Bsportteam';
 
 /**
