@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro';
-import { NOTIFY_INBOX } from '../../i18n/content';
 
 // Runs on demand as a Vercel Function; every other page stays static.
 export const prerender = false;
@@ -7,7 +6,7 @@ export const prerender = false;
 const SUPABASE_URL = import.meta.env.SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.SUPABASE_PUBLISHABLE_KEY;
 const RESEND_API_KEY = import.meta.env.RESEND_API_KEY; // optional: email notification
-const NOTIFY_EMAIL = import.meta.env.NOTIFY_EMAIL || NOTIFY_INBOX;
+const NOTIFY_EMAIL = import.meta.env.NOTIFY_EMAIL; // private inbox: keep it out of this public repo
 const NOTIFY_FROM = import.meta.env.NOTIFY_FROM || 'Bsportteam website <onboarding@resend.dev>';
 
 const json = (status: number, body: Record<string, unknown>) =>
@@ -63,7 +62,8 @@ export const POST: APIRoute = async ({ request }) => {
     return json(502, { ok: false, error: 'store_failed' });
   }
 
-  if (RESEND_API_KEY) {
+  if (RESEND_API_KEY && !NOTIFY_EMAIL) console.error('contact: NOTIFY_EMAIL is not set, notification skipped');
+  if (RESEND_API_KEY && NOTIFY_EMAIL) {
     const rows = [
       ['Name', lead.name], ['Email', lead.email], ['Phone', lead.phone ?? ''], ['Company', lead.company ?? ''], ['Language', lead.lang],
     ].map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${k}</td><td>${escapeHtml(v)}</td></tr>`).join('');
